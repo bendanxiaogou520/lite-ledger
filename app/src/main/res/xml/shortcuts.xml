@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="shortcut_add_record"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_add_record"
+        android:shortcutLongLabel="@string/shortcut_add_record">
+        <intent
+            android:action="com.liteledger.app.ACTION_ADD_RECORD"
+            android:targetPackage="com.liteledger.app"
+            android:targetClass="com.liteledger.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_add_task"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_add_task"
+        android:shortcutLongLabel="@string/shortcut_add_task">
+        <intent
+            android:action="com.liteledger.app.ACTION_ADD_TASK"
+            android:targetPackage="com.liteledger.app"
+            android:targetClass="com.liteledger.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_anniv"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_anniv"
+        android:shortcutLongLabel="@string/shortcut_anniv">
+        <intent
+            android:action="com.liteledger.app.ACTION_OPEN_TASKS"
+            android:targetPackage="com.liteledger.app"
+            android:targetClass="com.liteledger.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_partner"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_partner"
+        android:shortcutLongLabel="@string/shortcut_partner">
+        <intent
+            android:action="com.liteledger.app.ACTION_OPEN_PARTNER"
+            android:targetPackage="com.liteledger.app"
+            android:targetClass="com.liteledger.app.MainActivity" />
+    </shortcut>
+</shortcuts>

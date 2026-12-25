@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">轻记</string>
+    <string name="shortcut_add_record">记一笔</string>
+    <string name="shortcut_add_task">记待办</string>
+    <string name="shortcut_anniv">双人纪念日</string>
+    <string name="shortcut_partner">查 TA 账单</string>
+    <string name="widget_ledger_label">轻记 · 账本概览</string>
+    <string name="widget_anniv_label">轻记 · 双人纪念日</string>
+</resources>
