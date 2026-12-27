@@ -8148,7 +8148,6 @@ body.batch-mode .bottom-dock {
       return;
     }
 
-    const nsAchvBundle = renderNoSpendAndAchievementsHtml(scope, allRecs, isMonth ? state.statsMonth : todayD.slice(0, 7));
 
     pane.innerHTML =
       '<div class="large-title-wrap">' +
@@ -9429,7 +9428,6 @@ body.batch-mode .bottom-dock {
         '</div>' +
       '</div>';
 
-    const nsAchvBundle = renderNoSpendAndAchievementsHtml(scope, allRecs, isMonth ? state.statsMonth : todayD.slice(0, 7));
 
     pane.innerHTML =
       '<div class="large-title-wrap">' +
@@ -10021,7 +10019,6 @@ body.batch-mode .bottom-dock {
       .reverse()
       .filter(m => m.hasRecords || m.ym === curYm);
 
-    const nsAchvBundle = renderNoSpendAndAchievementsHtml(scope, allRecs, isMonth ? state.statsMonth : todayD.slice(0, 7));
 
     pane.innerHTML =
       '<div class="large-title-wrap">' +
@@ -10716,7 +10713,6 @@ body.batch-mode .bottom-dock {
 
     const ptDraft = state._partnerTaskDraft || (state._partnerTaskDraft = { due: '', time: '' });
 
-    const nsAchvBundle = renderNoSpendAndAchievementsHtml(scope, allRecs, isMonth ? state.statsMonth : todayD.slice(0, 7));
 
     pane.innerHTML =
       '<div class="large-title-wrap">' +
