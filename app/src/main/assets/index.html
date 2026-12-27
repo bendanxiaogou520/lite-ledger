@@ -519,7 +519,7 @@ input, textarea {
     0 2px 8px rgba(15, 23, 42, 0.05),
     inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   align-items: stretch;
   overflow: hidden;
 }
@@ -538,7 +538,7 @@ input, textarea {
   top: 5px;
   bottom: 5px;
   left: 5px;
-  width: calc((100% - 10px) / 5);
+  width: calc((100% - 10px) / 4);
   border-radius: 9999px;
   z-index: 0;
   pointer-events: none;
@@ -3161,757 +3161,6 @@ input, textarea {
   background: var(--tint);
   transition: width 0.16s linear;
 }
-
-/* ==================== v1.4.0 新功能样式 ==================== */
-
-/* 1. 一句话极速自然语言记账 */
-.rec-mode-seg {
-  display: inline-flex;
-  background: var(--fill);
-  border-radius: 9px;
-  padding: 2px;
-  gap: 2px;
-}
-.rec-mode-btn {
-  border: none;
-  background: transparent;
-  color: var(--label-2);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-}
-.rec-mode-btn.active {
-  background: var(--surface);
-  color: var(--label);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-.nl-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-bottom: 6px;
-}
-.nl-input-card {
-  background: var(--surface);
-  border-radius: 16px;
-  padding: 12px 14px;
-  position: relative;
-}
-.nl-textarea {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--label);
-  font-size: 16px;
-  line-height: 1.5;
-  font-family: inherit;
-  resize: none;
-  min-height: 62px;
-}
-.nl-textarea::placeholder {
-  color: var(--label-3);
-}
-.nl-input-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 6px;
-  padding-top: 8px;
-  border-top: 0.5px solid var(--sep);
-  font-size: 12px;
-  color: var(--label-2);
-}
-.nl-clear-btn {
-  border: none;
-  background: var(--fill);
-  color: var(--label-2);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 3px 10px;
-  border-radius: 99px;
-  cursor: pointer;
-}
-.nl-samples {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 2px 0;
-}
-.nl-samples::-webkit-scrollbar { display: none; }
-.nl-sample-chip {
-  flex-shrink: 0;
-  border: none;
-  background: var(--surface);
-  color: var(--label-2);
-  font-size: 12.5px;
-  padding: 6px 11px;
-  border-radius: 99px;
-  cursor: pointer;
-}
-.nl-sample-chip:active { background: var(--fill); }
-.nl-preview-card {
-  background: var(--surface);
-  border-radius: 16px;
-  padding: 14px;
-}
-.nl-preview-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.nl-preview-main {
-  flex: 1;
-  min-width: 0;
-}
-.nl-preview-cat {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--label);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.nl-preview-note {
-  font-size: 13px;
-  color: var(--label-2);
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.nl-preview-amt {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  color: var(--label);
-  flex-shrink: 0;
-}
-.nl-preview-amt.income { color: var(--green); }
-.nl-preview-amt.empty { color: var(--label-3); font-size: 15px; font-weight: 500; }
-.nl-tweak-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 0.5px solid var(--sep);
-}
-.nl-tweak-chip {
-  border: none;
-  background: var(--fill-2);
-  color: var(--label);
-  font-size: 12.5px;
-  font-weight: 500;
-  padding: 5px 10px;
-  border-radius: 99px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.nl-tweak-chip.active {
-  background: var(--tint-soft);
-  color: var(--tint);
-  font-weight: 600;
-}
-.nl-tweak-chip .svg-ico { width: 13px; height: 13px; }
-.nl-cat-picker {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 0.5px solid var(--sep);
-}
-.nl-note-inline {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: var(--fill-2);
-  color: var(--label);
-  font-size: 13.5px;
-  padding: 8px 11px;
-  border-radius: 10px;
-  margin-top: 10px;
-  font-family: inherit;
-}
-
-/* 2. 苹果日历账单视图 */
-.ledger-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.ledger-toolbar .segmented {
-  width: 184px;
-}
-
-.cal-card {
-  background: var(--surface);
-  border-radius: 16px;
-  padding: 12px 10px 10px;
-  margin-bottom: 14px;
-}
-.cal-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--label-2);
-  margin-bottom: 6px;
-}
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px 2px;
-}
-.cal-cell {
-  border: none;
-  background: transparent;
-  border-radius: 11px;
-  padding: 5px 2px 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 54px;
-  cursor: pointer;
-  transition: background 0.15s ease;
-  position: relative;
-}
-.cal-cell.empty { pointer-events: none; }
-.cal-cell:active { background: var(--fill); }
-.cal-cell.selected {
-  background: var(--tint-soft);
-}
-.cal-day-num {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--label);
-}
-.cal-cell.today .cal-day-num {
-  background: var(--tint);
-  color: #fff;
-}
-.cal-cell.future .cal-day-num {
-  color: var(--label-3);
-  font-weight: 500;
-}
-.cal-day-amt {
-  font-size: 10px;
-  line-height: 1.15;
-  margin-top: 2px;
-  color: var(--label-2);
-  white-space: nowrap;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cal-day-amt.exp { color: var(--label); font-weight: 500; }
-.cal-day-amt.inc { color: var(--green); font-weight: 500; }
-.cal-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  margin-top: 3px;
-}
-.cal-dot.zero { background: rgba(52, 199, 89, 0.55); }
-.cal-dot.lv1  { background: rgba(0, 122, 255, 0.30); }
-.cal-dot.lv2  { background: rgba(0, 122, 255, 0.62); }
-.cal-dot.lv3  { background: var(--orange); }
-.cal-legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 0.5px solid var(--sep);
-  font-size: 11px;
-  color: var(--label-2);
-}
-.cal-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-/* 3. 无消费日打卡 & Apple Fitness 风记账成就 */
-.nospend-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.nospend-ring-wrap {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
-}
-.nospend-ring-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.nospend-ring-num {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--label);
-}
-.nospend-ring-unit {
-  font-size: 10px;
-  color: var(--label-2);
-  margin-top: 2px;
-}
-.nospend-main {
-  flex: 1;
-  min-width: 0;
-}
-.nospend-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--label);
-}
-.nospend-sub {
-  font-size: 12.5px;
-  color: var(--label-2);
-  margin-top: 3px;
-  line-height: 1.4;
-}
-.nospend-btn {
-  margin-top: 10px;
-  border: none;
-  background: var(--tint);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 7px 14px;
-  border-radius: 99px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.nospend-btn:active { opacity: 0.8; }
-.nospend-btn.done {
-  background: var(--green-soft);
-  color: var(--green);
-}
-.nospend-btn.muted {
-  background: var(--fill);
-  color: var(--label-2);
-  cursor: default;
-}
-.nospend-btn .svg-ico { width: 14px; height: 14px; }
-
-.achv-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px 8px;
-  margin-top: 12px;
-}
-.achv-item {
-  border: none;
-  background: var(--fill-2);
-  border-radius: 14px;
-  padding: 12px 6px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: transform 0.14s ease, background 0.14s ease;
-}
-.achv-item:active { transform: scale(0.96); }
-.achv-item.unlocked {
-  background: var(--surface);
-  box-shadow: inset 0 0 0 0.5px var(--sep);
-}
-.achv-medal {
-  width: 48px;
-  height: 48px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.achv-medal-ring {
-  position: absolute;
-  inset: 0;
-}
-.achv-medal-ico {
-  width: 21px;
-  height: 21px;
-  position: relative;
-  z-index: 1;
-}
-.achv-name {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--label);
-  text-align: center;
-  line-height: 1.25;
-}
-.achv-item:not(.unlocked) .achv-name {
-  color: var(--label-2);
-}
-.achv-prog-txt {
-  font-size: 10.5px;
-  color: var(--label-2);
-}
-.achv-item.unlocked .achv-prog-txt {
-  color: var(--green);
-  font-weight: 600;
-}
-.achv-detail-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 14px 10px 8px;
-  text-align: center;
-}
-.achv-detail-medal {
-  width: 82px;
-  height: 82px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-.achv-detail-medal .svg-ico {
-  width: 34px;
-  height: 34px;
-  position: relative;
-  z-index: 1;
-}
-
-/* ==================== v1.5.0 AI 三人群聊样式 ==================== */
-.ai-head-acts {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.ai-pill-btn {
-  border: none;
-  background: var(--surface);
-  color: var(--tint);
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 6px 11px;
-  border-radius: 99px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.ai-pill-btn.muted { color: var(--label-2); font-weight: 500; }
-.ai-pill-btn:active { opacity: 0.72; }
-.ai-pill-btn .svg-ico { width: 14px; height: 14px; }
-
-.ai-guide-card {
-  background: var(--surface);
-  border-radius: 16px;
-  padding: 18px 16px;
-  margin-bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-.ai-guide-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--label);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.ai-guide-desc {
-  font-size: 13.5px;
-  color: var(--label-2);
-  line-height: 1.5;
-}
-
-.ai-chat-feed {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-bottom: 84px;
-}
-.ai-msg-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-}
-.ai-msg-row.mine {
-  flex-direction: row-reverse;
-}
-.ai-ava {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  background: var(--fill);
-}
-.ai-ava-bot {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: var(--tint);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.ai-ava-bot .svg-ico { width: 18px; height: 18px; }
-.ai-msg-col {
-  max-width: calc(100% - 56px);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: flex-start;
-}
-.ai-msg-row.mine .ai-msg-col {
-  align-items: flex-end;
-}
-.ai-msg-meta {
-  font-size: 11px;
-  color: var(--label-2);
-  padding: 0 4px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.ai-bubble {
-  background: var(--surface);
-  color: var(--label);
-  border-radius: 18px;
-  border-top-left-radius: 6px;
-  padding: 10px 14px;
-  font-size: 14.5px;
-  line-height: 1.52;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.ai-msg-row.mine .ai-bubble {
-  background: var(--tint);
-  color: #fff;
-  border-top-left-radius: 18px;
-  border-top-right-radius: 6px;
-}
-.ai-think-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 10.5px;
-  color: var(--tint);
-  background: var(--tint-soft);
-  padding: 1px 7px;
-  border-radius: 99px;
-  font-weight: 600;
-}
-.ai-act-cards {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 2px;
-}
-.ai-act-card {
-  background: var(--surface);
-  border-radius: 14px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.ai-act-card.undone {
-  opacity: 0.52;
-}
-.ai-act-main {
-  flex: 1;
-  min-width: 0;
-}
-.ai-act-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--label);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ai-act-sub {
-  font-size: 11.5px;
-  color: var(--label-2);
-  margin-top: 1px;
-}
-.ai-act-amt {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--label);
-  flex-shrink: 0;
-}
-.ai-act-amt.income { color: var(--green); }
-.ai-undo-btn {
-  border: none;
-  background: var(--fill);
-  color: var(--label-2);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 99px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.ai-undo-btn:active { opacity: 0.7; }
-.ai-undo-btn.done {
-  background: transparent;
-  color: var(--label-3);
-  cursor: default;
-}
-.ai-mem-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: var(--tint);
-  background: var(--tint-soft);
-  padding: 4px 10px;
-  border-radius: 99px;
-}
-.ai-mem-note .svg-ico { width: 13px; height: 13px; }
-
-.ai-typing {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 2px;
-}
-.ai-typing span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--label-3);
-  animation: aiDotPulse 1.2s infinite ease-in-out;
-}
-.ai-typing span:nth-child(2) { animation-delay: 0.18s; }
-.ai-typing span:nth-child(3) { animation-delay: 0.36s; }
-@keyframes aiDotPulse {
-  0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
-  40% { opacity: 1; transform: scale(1.1); }
-}
-
-.ai-composer-wrap {
-  position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: calc(max(var(--nb-h, 0px), env(safe-area-inset-bottom, 0px)) + 80px);
-  max-width: 440px;
-  margin: 0 auto;
-  z-index: 44;
-  display: none;
-}
-.ai-composer-wrap.show {
-  display: block;
-}
-.ai-composer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--glass);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  backdrop-filter: saturate(180%) blur(24px);
-  border: 0.5px solid var(--sep);
-  border-radius: 999px;
-  padding: 6px 6px 6px 8px;
-  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
-}
-.ai-think-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--label-2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.16s ease, color 0.16s ease;
-}
-.ai-think-btn.active {
-  background: var(--tint-soft);
-  color: var(--tint);
-}
-.ai-think-btn .svg-ico { width: 18px; height: 18px; }
-.ai-composer-inp {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--label);
-  font-size: 14.5px;
-  font-family: inherit;
-  padding: 6px 2px;
-}
-.ai-composer-inp::placeholder { color: var(--label-3); }
-.ai-send-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  background: var(--tint);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.ai-send-btn:disabled { opacity: 0.4; }
-.ai-send-btn .svg-ico { width: 17px; height: 17px; }
-.ai-quick-prompts {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin-bottom: 12px;
-  padding: 2px 0;
-}
-.ai-quick-prompts::-webkit-scrollbar { display: none; }
-.ai-quick-chip {
-  flex-shrink: 0;
-  border: none;
-  background: var(--surface);
-  color: var(--label-2);
-  font-size: 12.5px;
-  padding: 6px 12px;
-  border-radius: 99px;
-  cursor: pointer;
-}
-.ai-quick-chip:active { background: var(--fill); }
 </style>
 </head>
 <body>
@@ -3934,20 +3183,7 @@ input, textarea {
   <section class="tab-pane" id="pane-stats"></section>
   <section class="tab-pane" id="pane-assets"></section>
   <section class="tab-pane" id="pane-tasks"></section>
-  <section class="tab-pane" id="pane-ai"></section>
 </main>
-
-<div class="ai-composer-wrap" id="aiComposerWrap">
-  <div class="ai-composer">
-    <button class="ai-think-btn" id="aiThinkToggle" aria-label="深度思考" title="深度思考（关闭时极速秒回）">
-      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"/></svg>
-    </button>
-    <input class="ai-composer-inp" id="aiChatInp" type="text" placeholder="说句话记账、记待办或查账..." autocomplete="off">
-    <button class="ai-send-btn" id="aiSendBtn" aria-label="发送">
-      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </button>
-  </div>
-</div>
 
 <div class="bottom-dock">
   <nav class="tabbar" id="bottomNav">
@@ -3967,10 +3203,6 @@ input, textarea {
     <button class="tabbar-item" data-tab="tasks">
       <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>待办</span>
-    </button>
-    <button class="tabbar-item" data-tab="ai">
-      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.9L12 16l-1.8-4.6L5.5 9.5l4.7-1.9z"/><path d="M19 16l.8 2 .2.2 2 .8-2 .8-.2.2-.8 2-.8-2-.2-.2-2-.8 2-.8.2-.2z"/></svg>
-      <span>AI</span>
     </button>
   </nav>
   <button class="smart-fab" id="smartFab" aria-label="新增">
@@ -4140,16 +3372,7 @@ input, textarea {
     refresh: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
     msg:     '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
     copy:    '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-    down:    '<path d="M12 5v14M5 12l7 7 7-7"/>',
-    flame:   '<path d="M12 2.5c1.5 3 4.5 5 4.5 9a4.5 4.5 0 1 1-9 0c0-1.9.9-3.6 2-5 .3 1.4 1.1 2.2 2 2.5-.3-2.2-.2-4.3.5-6.5z"/>',
-    shield:  '<path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
-    award:   '<circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.8L7.5 21l4.5-2.4L16.5 21l-1.3-7.2"/>',
-    leaf:    '<path d="M19 5c-7 0-12 4.5-12 11.5 0 1.2.3 2.5.8 3.5 1.3-3.5 4.2-6.5 8.2-8.5-2.8 2.4-4.7 5-5.6 7.5 5.2-.2 9.6-4.2 9.6-10.5 0-1.3-.3-2.5-1-3.5z"/>',
-    layers:  '<path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M2 16l10 5 10-5"/><path d="M2 12l10 5 10-5"/>',
-    bolt:    '<path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/>',
-    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/>',
-    book:    '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
-    brain:   '<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"/>'
+    down:    '<path d="M12 5v14M5 12l7 7 7-7"/>'
   };
 
   const CAT_GLYPHS = {
@@ -4643,29 +3866,12 @@ input, textarea {
       customCats: { expense: [], income: [] },
       dailyRemind: { enabled: false, time: '21:00' },
       recurringTemplates: [],
-      recurringDone: {},
-      noSpendCheckins: []
+      recurringDone: {}
     },
     hideAssets: true,
     assetJustRevealed: false,
     ledgerMonth: todayStr().slice(0, 7),
-    ledgerViewMode: 'list', // 'list' | 'calendar'
-    ledgerCalDate: todayStr(),
     ledgerSearchOpen: false,
-    aiCfg: {
-      apiKey: '',
-      endpoint: DEFAULT_AI_ENDPOINT,
-      model: DEFAULT_AI_MODEL,
-      shareKeyInCouple: false,
-      thinkingEnabled: false
-    },
-    aiChat: {
-      messages: [],
-      memories: [],
-      clearedBefore: 0,
-      updatedAt: 0
-    },
-    aiSending: false,
     ledgerQuery: '',
     ledgerFilterType: 'all', // 'all' | 'expense' | 'income' | 'private'
     ledgerFilterCat: '',
@@ -4773,10 +3979,7 @@ input, textarea {
         recurringTemplates: Array.isArray(p.recurringTemplates)
           ? p.recurringTemplates.map(normRecurringTemplate).filter(Boolean)
           : [],
-        recurringDone: cleanDone,
-        noSpendCheckins: Array.isArray(p.noSpendCheckins)
-          ? Array.from(new Set(p.noSpendCheckins.map(x => String(x || '')).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort()
-          : []
+        recurringDone: cleanDone
       };
     }
     state.hideAssets = true;
@@ -4808,8 +4011,6 @@ input, textarea {
     state.anniversaries = (ann && Array.isArray(ann.items))
       ? ann.items.map(normAnniversary).filter(Boolean)
       : [];
-
-    loadAiState();
 
     if (migrateToSingleAsset() || hadExtraLists || hadNonInboxTask) {
       persistAll(true);
@@ -5490,12 +4691,9 @@ input, textarea {
 
   function updateFabVisibility() {
     const fab = document.getElementById('smartFab');
-    if (fab) {
-      const scope = getCoupleScope();
-      fab.style.display = (scope === 'self' && state.tab !== 'ai') ? '' : 'none';
-    }
-    const comp = document.getElementById('aiComposerWrap');
-    if (comp) comp.classList.toggle('show', state.tab === 'ai');
+    if (!fab) return;
+    const scope = getCoupleScope();
+    fab.style.display = (scope === 'self') ? '' : 'none';
   }
 
   function getViewRecords(scope) {
@@ -6290,7 +5488,6 @@ input, textarea {
       ledger: publicRecords,
       customCats: state.prefs.customCats,
       monthBudget: state.prefs.monthlyBudgetCents || 0,
-      noSpendCheckins: Array.isArray(state.prefs.noSpendCheckins) ? state.prefs.noSpendCheckins.slice(-180) : [],
       assetsSummary: state.couple.shareAssets ? {
         net: publicSummary.net,
         baseDate: publicSummary.baseDate,
@@ -6408,10 +5605,6 @@ input, textarea {
 
       rebuildCoupleRuntimeFromFiles(res.files);
       saveMyOutToStorage(state.coupleRuntime.myOut);
-
-      if (res.files && res.files['ai_chat.json']) {
-        mergeRemoteAiChat(res.files['ai_chat.json']);
-      }
 
       const pSnap = state.coupleRuntime.partner;
       if (pSnap && Array.isArray(pSnap.anniversaries)) {
@@ -7368,8 +6561,8 @@ input, textarea {
   });
 
   /* ======================== 7. Tab 切换与导航栏 ======================== */
-  const TAB_TITLES = { ledger: '明细', stats: '统计', assets: '资产', tasks: '待办', ai: 'AI 群聊' };
-  const TAB_ORDER = ['ledger', 'stats', 'assets', 'tasks', 'ai'];
+  const TAB_TITLES = { ledger: '明细', stats: '统计', assets: '资产', tasks: '待办' };
+  const TAB_ORDER = ['ledger', 'stats', 'assets', 'tasks'];
 
   function switchTab(tab) {
     if (!TAB_ORDER.includes(tab)) return;
@@ -7397,9 +6590,6 @@ input, textarea {
     updateFabVisibility();
     renderNavLeft();
     renderActiveTab();
-    if (tab === 'ai' && state.couple.enabled && getActiveVault()) {
-      couplePull(true);
-    }
   }
 
   function renderNavLeft() {
@@ -7431,9 +6621,6 @@ input, textarea {
         renderNavLeft();
         renderAssets();
       };
-    } else if (state.tab === 'ai') {
-      slot.innerHTML = '<button class="nav-tint-btn" id="btnAiMemNav" aria-label="记忆本">' + svg('book') + '</button>';
-      document.getElementById('btnAiMemNav').onclick = () => { haptic(); openAiMemorySheet(); };
     } else {
       slot.innerHTML = '';
     }
@@ -7445,7 +6632,6 @@ input, textarea {
     else if (state.tab === 'stats') renderStats();
     else if (state.tab === 'assets') renderAssets();
     else if (state.tab === 'tasks') renderTasks();
-    else if (state.tab === 'ai') renderAiChat();
   }
 
   document.getElementById('mainScroll').addEventListener('scroll', function () {
@@ -7746,47 +6932,6 @@ input, textarea {
         return;
       }
 
-      const viewBtn = target.closest('[data-led-view]');
-      if (viewBtn) {
-        const nextView = viewBtn.dataset.ledView;
-        if (nextView && nextView !== state.ledgerViewMode) {
-          haptic();
-          state.ledgerViewMode = nextView;
-          if (nextView === 'calendar') {
-            const curYm = state.ledgerMonth;
-            if (!state.ledgerCalDate || monthOf(state.ledgerCalDate) !== curYm) {
-              state.ledgerCalDate = curYm === todayStr().slice(0, 7) ? todayStr() : curYm + '-01';
-            }
-          }
-          renderLedger();
-        }
-        return;
-      }
-
-      const calCell = target.closest('[data-cal-date]');
-      if (calCell) {
-        haptic();
-        state.ledgerCalDate = calCell.dataset.calDate;
-        renderLedgerDynamic();
-        return;
-      }
-
-      const calQuickAdd = target.closest('#btnCalQuickAdd');
-      if (calQuickAdd) {
-        haptic();
-        const dStr = calQuickAdd.dataset.date || state.ledgerCalDate || todayStr();
-        openRecordDrawer({
-          type: 'expense',
-          cat: 'food',
-          cents: 0,
-          note: '',
-          date: dStr,
-          isPrivate: false,
-          _isCopy: true
-        });
-        return;
-      }
-
       if (target.closest('#ledGoAssets')) {
         switchTab('assets');
         return;
@@ -7811,115 +6956,6 @@ input, textarea {
         renderLedgerDynamic();
       }
     });
-  }
-
-  function fmtCalAmt(cents) {
-    const v = Math.round(Number(cents || 0)) / 100;
-    if (v >= 10000) return (v / 10000).toFixed(1) + 'w';
-    if (v >= 1000) return (v / 1000).toFixed(1) + 'k';
-    return v % 1 === 0 ? String(v) : v.toFixed(1);
-  }
-
-  function renderLedgerCalendarHtml(ym, monthRecords, isPartner, scope) {
-    const [y, m] = ym.split('-').map(Number);
-    const totalDays = daysInMonth(ym);
-    const firstWd = (new Date(y, m - 1, 1).getDay() + 6) % 7; // 周一=0 .. 周日=6
-    const today = todayStr();
-
-    const dayMap = new Map();
-    for (let d = 1; d <= totalDays; d++) {
-      dayMap.set(ym + '-' + pad2(d), { exp: 0, inc: 0, items: [] });
-    }
-    for (const r of monthRecords) {
-      const slot = dayMap.get(r.date);
-      if (!slot) continue;
-      slot.items.push(r);
-      if (r.type === 'expense') slot.exp += r.cents;
-      else if (r.type === 'income') slot.inc += r.cents;
-    }
-
-    const expValues = [];
-    dayMap.forEach(v => { if (v.exp > 0) expValues.push(v.exp); });
-    expValues.sort((a, b) => a - b);
-    const p50 = expValues.length ? expValues[Math.floor(expValues.length * 0.5)] : 0;
-    const p85 = expValues.length ? expValues[Math.floor(expValues.length * 0.85)] : 0;
-
-    if (!state.ledgerCalDate || monthOf(state.ledgerCalDate) !== ym) {
-      state.ledgerCalDate = ym === today.slice(0, 7) ? today : ym + '-01';
-    }
-    const selDate = state.ledgerCalDate;
-
-    let cells = '';
-    for (let e = 0; e < firstWd; e++) cells += '<div class="cal-cell empty"></div>';
-    for (let d = 1; d <= totalDays; d++) {
-      const dStr = ym + '-' + pad2(d);
-      const slot = dayMap.get(dStr);
-      const isToday = dStr === today;
-      const isFuture = dStr > today;
-      const isSel = dStr === selDate;
-
-      let amtHtml = '';
-      if (slot.exp > 0) {
-        amtHtml = '<span class="cal-day-amt exp tnum">-' + fmtCalAmt(slot.exp) + '</span>';
-      } else if (slot.inc > 0) {
-        amtHtml = '<span class="cal-day-amt inc tnum">+' + fmtCalAmt(slot.inc) + '</span>';
-      } else {
-        amtHtml = '<span class="cal-day-amt">&nbsp;</span>';
-      }
-
-      let dotCls = '';
-      if (!isFuture) {
-        if (slot.exp === 0) dotCls = 'zero';
-        else if (p85 > 0 && slot.exp >= p85 && expValues.length >= 3) dotCls = 'lv3';
-        else if (p50 > 0 && slot.exp >= p50) dotCls = 'lv2';
-        else dotCls = 'lv1';
-      }
-      const dotHtml = dotCls ? '<span class="cal-dot ' + dotCls + '"></span>' : '<span class="cal-dot" style="opacity:0"></span>';
-
-      cells +=
-        '<button class="cal-cell' + (isToday ? ' today' : '') + (isFuture ? ' future' : '') + (isSel ? ' selected' : '') + '" data-cal-date="' + dStr + '">' +
-          '<span class="cal-day-num tnum">' + d + '</span>' +
-          amtHtml +
-          dotHtml +
-        '</button>';
-    }
-
-    const selSlot = dayMap.get(selDate) || { exp: 0, inc: 0, items: [] };
-    const selItems = selSlot.items.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
-    const selSummary = [];
-    if (selSlot.exp > 0) selSummary.push('支 ¥' + fmtCents(selSlot.exp));
-    if (selSlot.inc > 0) selSummary.push('收 ¥' + fmtCents(selSlot.inc));
-    const isSelPastZero = selDate <= today && selSlot.exp === 0;
-
-    const dayDetailHtml =
-      '<div class="group-header">' +
-        '<span>' + esc(fmtDateCN(selDate)) + (isSelPastZero ? ' · 无消费日' : '') + '</span>' +
-        '<span class="tnum">' + esc(selSummary.join('  ') || '¥0.00') + '</span>' +
-      '</div>' +
-      (selItems.length
-        ? '<div class="ios-card">' + selItems.map(r => renderRecordRow(r, isPartner, scope)).join('') + '</div>'
-        : '<div class="ios-card"><div class="empty-state" style="padding:26px 18px">' +
-            svg(isSelPastZero ? 'leaf' : 'cal') +
-            '<div class="empty-title">' + (isSelPastZero ? '这一天没有花钱' : '当天还没有账目') + '</div>' +
-            '<div class="empty-sub">' + (isPartner ? 'TA 这一天暂无记录' : '保持理性消费，或随时补记一笔') + '</div>' +
-            (!isPartner
-              ? '<button class="ios-btn secondary" id="btnCalQuickAdd" data-date="' + esc(selDate) + '" style="margin-top:12px;width:auto;padding:8px 18px;font-size:13.5px">补记一笔</button>'
-              : '') +
-          '</div></div>');
-
-    return (
-      '<div class="cal-card">' +
-        '<div class="cal-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>' +
-        '<div class="cal-grid">' + cells + '</div>' +
-        '<div class="cal-legend">' +
-          '<span class="cal-legend-item"><span class="cal-dot zero" style="margin:0"></span>无消费</span>' +
-          '<span class="cal-legend-item"><span class="cal-dot lv1" style="margin:0"></span>轻度</span>' +
-          '<span class="cal-legend-item"><span class="cal-dot lv2" style="margin:0"></span>中等</span>' +
-          '<span class="cal-legend-item"><span class="cal-dot lv3" style="margin:0"></span>偏高</span>' +
-        '</div>' +
-      '</div>' +
-      dayDetailHtml
-    );
   }
 
   function renderLedgerDynamic() {
@@ -8043,28 +7079,26 @@ input, textarea {
       else if (r.type === 'income') g.inc += r.cents;
     }
 
-    const listHtml = (!isFiltering && state.ledgerViewMode === 'calendar')
-      ? renderLedgerCalendarHtml(ym, monthRecords, isPartner, scope)
-      : (groups.length
-        ? groups.map(g => {
-            const summary = [];
-            if (g.exp > 0) summary.push('支 ¥' + fmtCents(g.exp));
-            if (g.inc > 0) summary.push('收 ¥' + fmtCents(g.inc));
-            return (
-              '<div class="group-header">' +
-                '<span>' + esc(fmtDateCN(g.date)) + '</span>' +
-                '<span class="tnum">' + esc(summary.join('  ')) + '</span>' +
-              '</div>' +
-              '<div class="ios-card">' +
-                g.items.map(r => renderRecordRow(r, isPartner, scope)).join('') +
-              '</div>'
-            );
-          }).join('')
-        : '<div class="ios-card"><div class="empty-state">' +
-            svg('list') +
-            '<div class="empty-title">' + (isFiltering ? '没有找到匹配的记录' : (isPartner ? (pObj ? 'TA 本月还没有账目' : '暂未收到对方数据') : '本月还没有账目')) + '</div>' +
-            '<div class="empty-sub">' + (isFiltering ? '试试更换关键词或清除筛选条件' : (isPartner ? '对方记账后会自动同步到这里，也可点上方刷新' : '点右下角「+」快速记一笔')) + '</div>' +
-          '</div></div>');
+    const listHtml = groups.length
+      ? groups.map(g => {
+          const summary = [];
+          if (g.exp > 0) summary.push('支 ¥' + fmtCents(g.exp));
+          if (g.inc > 0) summary.push('收 ¥' + fmtCents(g.inc));
+          return (
+            '<div class="group-header">' +
+              '<span>' + esc(fmtDateCN(g.date)) + '</span>' +
+              '<span class="tnum">' + esc(summary.join('  ')) + '</span>' +
+            '</div>' +
+            '<div class="ios-card">' +
+              g.items.map(r => renderRecordRow(r, isPartner, scope)).join('') +
+            '</div>'
+          );
+        }).join('')
+      : '<div class="ios-card"><div class="empty-state">' +
+          svg('list') +
+          '<div class="empty-title">' + (isFiltering ? '没有找到匹配的记录' : (isPartner ? (pObj ? 'TA 本月还没有账目' : '暂未收到对方数据') : '本月还没有账目')) + '</div>' +
+          '<div class="empty-sub">' + (isFiltering ? '试试更换关键词或清除筛选条件' : (isPartner ? '对方记账后会自动同步到这里，也可点上方刷新' : '点右下角「+」快速记一笔')) + '</div>' +
+        '</div></div>';
 
     let heroHtml = '';
     if (isFiltering) {
@@ -8174,12 +7208,6 @@ input, textarea {
         '</div>' +
       '</div>' +
       renderCoupleSwitchBar(false) +
-      '<div class="ledger-toolbar">' +
-        '<div class="segmented">' +
-          '<button class="seg-btn' + (state.ledgerViewMode !== 'calendar' ? ' active' : '') + '" data-led-view="list">列表</button>' +
-          '<button class="seg-btn' + (state.ledgerViewMode === 'calendar' ? ' active' : '') + '" data-led-view="calendar">日历</button>' +
-        '</div>' +
-      '</div>' +
       (state.ledgerSearchOpen ? (
         '<div class="search-box">' +
           svg('search') +
@@ -8405,187 +7433,9 @@ input, textarea {
     );
   }
 
-  /* ======================== 9. 记一笔 / 编辑抽屉 + 一句话快记 ======================== */
-  const NL_CAT_KEYWORDS = {
-    expense: [
-      { k: 'food',    re: /早餐|早饭|午餐|午饭|晚餐|晚饭|夜宵|宵夜|干饭|吃饭|聚餐|外卖|奶茶|咖啡|瑞幸|星巴克|霸王茶姬|喜茶|蜜雪|水果|零食|面包|蛋糕|火锅|烧烤|黄焖鸡|麻辣烫|拉面|米线|汉堡|麦当劳|肯德基|食堂|小吃|饮料|可乐|酸奶|买菜|甜品|包子|豆浆|烤肉|炸鸡|寿司|饮品/ },
-      { k: 'traffic', re: /打车|滴滴|高德|出租车|网约车|地铁|公交|单车|共享单车|青桔|哈啰|高铁|火车|动车|机票|飞机|加油|停车|过路费|车票|通勤|骑车|大巴|南站|北站|机场/ },
-      { k: 'med',     re: /买药|药店|医院|挂号|看病|体检|感冒药|创可贴|口腔|牙科|诊所|疫苗|医疗|口罩|体检|药房/ },
-      { k: 'study',   re: /打印|复印|资料|教材|课本|买书|书籍|文具|本子|网课|课程|考试|报名费|辅导书|真题|单词|学习|考研|四六级|教辅/ },
-      { k: 'fun',     re: /电影|看电影|游戏|皮肤|steam|ktv|唱k|密室|剧本杀|旅游|门票|景点|游乐场|演唱会|音乐节|台球|网吧|桌游|酒吧|露营|出游|漫展|娱乐/i },
-      { k: 'daily',   re: /超市|便利店|纸巾|抽纸|洗护|洗发水|沐浴露|牙膏|牙刷|洗衣液|水电|电费|水费|网费|话费|房租|物业|理发|剪头发|日用|生活用品|垃圾袋|电池/ },
-      { k: 'shop',    re: /网购|淘宝|京东|拼多多|抖音|衣服|裤子|鞋子|外套|服饰|口红|化妆品|护肤|数码|手机|耳机|键盘|鼠标|礼物|包包|快递|饰品|盲盒|购物/ },
-      { k: 'other_e', re: /发红包|给红包|红包|转账|捐款|罚款|零花|人情|随礼/ }
-    ],
-    income: [
-      { k: 'allow',   re: /生活费|家里转|爸妈|妈妈转|爸爸转|零花钱|压岁钱/ },
-      { k: 'tutor',   re: /家教|补课|辅导课|课时费/ },
-      { k: 'part',    re: /兼职|工资|薪水|实习|稿费|外包|接单|劳务|打工|日结|发薪/ },
-      { k: 'other_i', re: /退款|退钱|报销|返现|奖金|奖学金|收红包|抢红包|红包|闲鱼|二手|理财|利息|分红|补贴/ }
-    ]
-  };
-
-  function parseQuickLedgerText(rawText, opts) {
-    const today = (opts && opts.today) ? opts.today : todayStr();
-    const customCats = (opts && opts.customCats) ? opts.customCats : (state.prefs.customCats || { expense: [], income: [] });
-    let s = String(rawText || '')
-      .replace(/[\u3000\u00A0]+/g, ' ')
-      .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 65248))
-      .replace(/．/g, '.')
-      .trim();
-
-    if (!s) {
-      return { type: 'expense', cents: 0, date: today, cat: 'food', note: '', isPrivate: false, matchedAmount: false };
-    }
-
-    // 1. 隐私标记
-    let isPrivate = false;
-    const privRe = /(?:仅自己可见|仅自己|私密账单|私密|不共享|保密|自己看)/g;
-    if (privRe.test(s)) {
-      isPrivate = true;
-      s = s.replace(privRe, ' ');
-    }
-
-    // 2. 日期解析
-    let date = today;
-    const [curY] = today.split('-').map(Number);
-    const fullDateRe = /(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})[日号]?/;
-    const mdDateRe = /(\d{1,2})月(\d{1,2})[日号]?/;
-    if (fullDateRe.test(s)) {
-      const m = s.match(fullDateRe);
-      const yy = Number(m[1]), mm = Number(m[2]), dd = Number(m[3]);
-      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
-        date = yy + '-' + pad2(mm) + '-' + pad2(dd);
-      }
-      s = s.replace(fullDateRe, ' ');
-    } else if (mdDateRe.test(s)) {
-      const m = s.match(mdDateRe);
-      const mm = Number(m[1]), dd = Number(m[2]);
-      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
-        date = curY + '-' + pad2(mm) + '-' + pad2(dd);
-      }
-      s = s.replace(mdDateRe, ' ');
-    } else if (/大前天/.test(s)) {
-      date = addDaysStr(today, -3);
-      s = s.replace(/大前天/g, ' ');
-    } else if (/前天|前日/.test(s)) {
-      date = addDaysStr(today, -2);
-      s = s.replace(/前天|前日/g, ' ');
-    } else if (/昨天|昨日/.test(s)) {
-      date = addDaysStr(today, -1);
-      s = s.replace(/昨天|昨日/g, ' ');
-    } else if (/今天|今日/.test(s)) {
-      date = today;
-      s = s.replace(/今天|今日/g, ' ');
-    }
-
-    // 保留语义原文用于方向与分类识别
-    const semantic = s.trim();
-
-    // 3. 方向识别（收入 vs 支出）
-    let type = 'expense';
-    const forceExpenseRe = /发红包|给红包|请客|花了|付了|消费|支出|买了/;
-    const incomeRe = /收到|收入|进账|发工资|发薪|工资|薪水|兼职|家教|课时费|奖金|奖学金|补贴|生活费|收红包|抢红包|退款|退钱|报销|返现|赚了|挣了|转入|家里转|分红|理财收益|稿费|劳务|日结/;
-    if (incomeRe.test(semantic) && !/发红包|给红包/.test(semantic)) {
-      type = 'income';
-    } else if (forceExpenseRe.test(semantic)) {
-      type = 'expense';
-    }
-
-    // 4. 金额提取
-    let cents = 0;
-    let matchedAmount = false;
-    let cleaned = s;
-
-    // 4a. 口语「X块Y毛」或「X块Y」如 12块5 / 8块5毛
-    const colloquialRe = /(\d+)\s*[块元]\s*(\d)(?:\s*毛)?/;
-    // 4b. 带货币符号 ¥129 / ￥35.5
-    const symRe = /[¥￥]\s*(\d+(?:\.\d{1,2})?)/;
-    // 4c. 带单位 45元 / 28.5块 / 100rmb
-    const unitRe = /(\d+(?:\.\d{1,2})?)\s*(?:块钱|块|元|rmb)/i;
-
-    if (colloquialRe.test(cleaned)) {
-      const m = cleaned.match(colloquialRe);
-      cents = Number(m[1]) * 100 + Number(m[2]) * 10;
-      matchedAmount = cents > 0;
-      cleaned = cleaned.replace(colloquialRe, ' ');
-    } else if (symRe.test(cleaned)) {
-      const m = cleaned.match(symRe);
-      cents = Math.round(parseFloat(m[1]) * 100);
-      matchedAmount = cents > 0;
-      cleaned = cleaned.replace(symRe, ' ');
-    } else if (unitRe.test(cleaned)) {
-      const m = cleaned.match(unitRe);
-      cents = Math.round(parseFloat(m[1]) * 100);
-      matchedAmount = cents > 0;
-      cleaned = cleaned.replace(unitRe, ' ');
-    } else {
-      // 取最后一个独立数字
-      const allNums = [];
-      const numRe = /\d+(?:\.\d{1,2})?/g;
-      let nm;
-      while ((nm = numRe.exec(cleaned)) !== null) {
-        allNums.push({ val: nm[0], index: nm.index, len: nm[0].length });
-      }
-      if (allNums.length) {
-        const last = allNums[allNums.length - 1];
-        cents = Math.round(parseFloat(last.val) * 100);
-        matchedAmount = cents > 0;
-        cleaned = cleaned.slice(0, last.index) + ' ' + cleaned.slice(last.index + last.len);
-      }
-    }
-
-    // 5. 分类匹配（优先自定义分类，再内置分类名，再关键词词典）
-    let cat = type === 'income' ? 'other_i' : 'other_e';
-    const customList = (customCats && Array.isArray(customCats[type])) ? customCats[type].slice() : [];
-    customList.sort((a, b) => (b.n || '').length - (a.n || '').length);
-    let catMatched = false;
-    for (const c of customList) {
-      if (c.n && semantic.includes(c.n)) {
-        cat = c.k;
-        catMatched = true;
-        break;
-      }
-    }
-    if (!catMatched) {
-      const builtins = BUILTIN_CATS[type] || [];
-      for (const c of builtins) {
-        if (c.n && c.n !== '其他' && semantic.includes(c.n)) {
-          cat = c.k;
-          catMatched = true;
-          break;
-        }
-      }
-    }
-    if (!catMatched) {
-      const rules = NL_CAT_KEYWORDS[type] || [];
-      for (const r of rules) {
-        if (r.re.test(semantic)) {
-          cat = r.k;
-          catMatched = true;
-          break;
-        }
-      }
-    }
-
-    // 6. 干净备注提取
-    let note = cleaned
-      .replace(/[,，。!！?？;；:：、]+/g, ' ')
-      .replace(/^(?:花了|消费了|消费|支出了|支出|付了|支付了|支付|买了|买|收到|收入了|收入|进账了|进账|家里转了|家里转|转入|赚了|挣了)\s*/g, '')
-      .replace(/\s*(?:花了|花|付了|共|合计|一共)\s*$/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (note.length > 30) note = note.slice(0, 30);
-
-    return { type, cents, date, cat, note, isPrivate, matchedAmount };
-  }
-
+  /* ======================== 9. 记一笔 / 编辑抽屉 ======================== */
   function openRecordDrawer(existing) {
     const isEdit = !!(existing && !existing._isCopy);
-    let inputMode = 'keypad'; // 'keypad' | 'nl'
-    let nlText = '';
-    let nlCatExpanded = false;
-    let nlManualOverride = { type: false, cat: false, date: false, isPrivate: false, note: false };
     const draft = existing ? {
       ...existing,
       type: existing.type === 'income' ? 'income' : 'expense',
@@ -8614,169 +7464,6 @@ input, textarea {
       return Math.max(0, Math.round(total * 100));
     }
 
-    function commitRecord(keepOpen, body, head) {
-      const cents = inputMode === 'nl' ? Math.max(0, Math.round(Number(draft.cents || 0))) : evalExpr(expr);
-      if (cents <= 0) {
-        toast('请输入大于 0 的金额');
-        return;
-      }
-      const rec = {
-        id: isEdit ? existing.id : uid('r'),
-        type: draft.type === 'income' ? 'income' : 'expense',
-        cat: draft.cat,
-        cents,
-        note: String(draft.note || '').trim(),
-        date: draft.date || todayStr(),
-        ts: isEdit ? existing.ts : Date.now(),
-        account: 'total',
-        isPrivate: !!draft.isPrivate
-      };
-      state.prefs.lastAccount = 'total';
-      if (isEdit) {
-        state.records = state.records.map(x => x.id === existing.id ? rec : x);
-      } else {
-        state.records.push(rec);
-        state.ledgerMonth = monthOf(rec.date);
-        state.lastAddedRecId = rec.id;
-      }
-      persistAll();
-      if (keepOpen) {
-        expr = '0';
-        draft.cents = 0;
-        draft.note = '';
-        nlText = '';
-        nlManualOverride = { type: false, cat: false, date: false, isPrivate: false, note: false };
-        renderActiveTab();
-        renderContent(body, head);
-        toast('已记一笔，继续记');
-      } else {
-        closeSheet();
-        renderActiveTab();
-        toast(isEdit ? '已更新' : '已记一笔');
-      }
-    }
-
-    function applyNlParse() {
-      const parsed = parseQuickLedgerText(nlText);
-      if (!nlManualOverride.type) draft.type = parsed.type;
-      if (!nlManualOverride.cat) {
-        const cats = getCats(draft.type);
-        draft.cat = cats.some(c => c.k === parsed.cat) ? parsed.cat : (cats[0] ? cats[0].k : (draft.type === 'income' ? 'other_i' : 'other_e'));
-      }
-      if (!nlManualOverride.date) draft.date = parsed.date;
-      if (!nlManualOverride.isPrivate) draft.isPrivate = parsed.isPrivate;
-      if (!nlManualOverride.note) draft.note = parsed.note;
-      draft.cents = parsed.cents;
-    }
-
-    function renderNlPreview(body, head) {
-      const wrap = body.querySelector('#nlPreviewMount');
-      if (!wrap) return;
-      const cats = getCats(draft.type);
-      if (!cats.some(c => c.k === draft.cat)) {
-        draft.cat = cats[0] ? cats[0].k : 'other_e';
-      }
-      const cat = findCat(draft.type, draft.cat);
-      const today = todayStr();
-      const yest = addDaysStr(today, -1);
-      const dateShort = draft.date === today ? '今天' : (draft.date === yest ? '昨天' : draft.date.slice(5).replace('-', '/'));
-      const amtPrefix = draft.type === 'income' ? '+' : '-';
-
-      wrap.innerHTML =
-        '<div class="nl-preview-card">' +
-          '<div class="nl-preview-top">' +
-            '<div class="cat-badge solid" style="width:38px;height:38px;border-radius:12px;background-color:' + cat.color + '">' + catIcon(cat.ico) + '</div>' +
-            '<div class="nl-preview-main">' +
-              '<div class="nl-preview-cat">' +
-                '<span>' + esc(cat.n) + '</span>' +
-                (draft.isPrivate ? '<span class="priv-lock-ico" title="仅自己可见">' + svg('lock') + '</span>' : '') +
-              '</div>' +
-              '<div class="nl-preview-note">' + esc(draft.note || '无备注 · 可在下方微调') + '</div>' +
-            '</div>' +
-            '<div class="nl-preview-amt tnum ' + (draft.cents > 0 ? draft.type : 'empty') + '">' +
-              (draft.cents > 0 ? (amtPrefix + '¥' + fmtCents(draft.cents)) : '等待金额') +
-            '</div>' +
-          '</div>' +
-          '<div class="nl-tweak-bar">' +
-            '<button class="nl-tweak-chip active" id="nlTweakType">' + (draft.type === 'income' ? '收入' : '支出') + ' ⇄</button>' +
-            '<button class="nl-tweak-chip' + (nlCatExpanded ? ' active' : '') + '" id="nlTweakCat">' + esc(cat.n) + ' ▾</button>' +
-            '<button class="nl-tweak-chip" id="nlTweakDate">' + svg('cal') + '<span>' + esc(dateShort) + '</span></button>' +
-            '<button class="nl-tweak-chip' + (draft.isPrivate ? ' active' : '') + '" id="nlTweakPriv">' + svg('lock') + '<span>' + (draft.isPrivate ? '仅自己' : '共享给TA') + '</span></button>' +
-          '</div>' +
-          (nlCatExpanded
-            ? '<div class="nl-cat-picker">' +
-                cats.map(c =>
-                  '<button class="cat-cell' + (draft.cat === c.k ? ' active' : '') + '" data-nl-cat="' + esc(c.k) + '">' +
-                    '<div class="cat-badge solid" style="width:26px;height:26px;border-radius:8px;background-color:' + c.color + '">' + catIcon(c.ico) + '</div>' +
-                    '<span class="cat-cell-name">' + esc(c.n) + '</span>' +
-                  '</button>'
-                ).join('') +
-              '</div>'
-            : '') +
-          '<input class="nl-note-inline" id="nlNoteEdit" type="text" placeholder="微调备注（选填）..." value="' + esc(draft.note) + '">' +
-        '</div>' +
-        '<button class="ios-btn primary" id="btnNlConfirm" style="margin-top:2px" ' + (draft.cents > 0 ? '' : 'disabled') + '>确认入账' + (draft.cents > 0 ? ' · ¥' + fmtCents(draft.cents) : '') + '</button>';
-
-      document.getElementById('nlTweakType').onclick = () => {
-        haptic();
-        draft.type = draft.type === 'income' ? 'expense' : 'income';
-        nlManualOverride.type = true;
-        nlManualOverride.cat = false;
-        const nextCats = getCats(draft.type);
-        draft.cat = nextCats[0] ? nextCats[0].k : 'other_e';
-        renderNlPreview(body, head);
-      };
-      document.getElementById('nlTweakCat').onclick = () => {
-        haptic();
-        nlCatExpanded = !nlCatExpanded;
-        renderNlPreview(body, head);
-      };
-      wrap.querySelectorAll('[data-nl-cat]').forEach(btn => {
-        btn.onclick = () => {
-          haptic();
-          draft.cat = btn.dataset.nlCat;
-          nlManualOverride.cat = true;
-          nlCatExpanded = false;
-          renderNlPreview(body, head);
-        };
-      });
-      document.getElementById('nlTweakDate').onclick = () => {
-        haptic();
-        openIosDatePicker({
-          value: draft.date,
-          allowClear: false,
-          quickModes: 'ledger',
-          onSelect: val => {
-            draft.date = val || todayStr();
-            nlManualOverride.date = true;
-            renderNlPreview(body, head);
-          }
-        });
-      };
-      document.getElementById('nlTweakPriv').onclick = () => {
-        haptic();
-        draft.isPrivate = !draft.isPrivate;
-        nlManualOverride.isPrivate = true;
-        renderNlPreview(body, head);
-      };
-      const noteInp = document.getElementById('nlNoteEdit');
-      if (noteInp) {
-        noteInp.oninput = e => {
-          draft.note = e.target.value;
-          nlManualOverride.note = true;
-          const previewNote = wrap.querySelector('.nl-preview-note');
-          if (previewNote) previewNote.textContent = draft.note || '无备注 · 可在下方微调';
-        };
-      }
-      const confirmBtn = document.getElementById('btnNlConfirm');
-      if (confirmBtn) {
-        confirmBtn.onclick = () => {
-          haptic();
-          commitRecord(false, body, head);
-        };
-      }
-    }
-
     function renderContent(body, head) {
       const cats = getCats(draft.type);
       if (!cats.some(c => c.k === draft.cat)) {
@@ -8784,98 +7471,10 @@ input, textarea {
       }
       head.innerHTML =
         '<button class="sheet-act-btn muted" id="recCancel">取消</button>' +
-        (isEdit
-          ? '<div class="sheet-title">编辑账目</div>'
-          : '<div class="rec-mode-seg">' +
-              '<button class="rec-mode-btn' + (inputMode === 'keypad' ? ' active' : '') + '" data-rec-mode="keypad">记一笔</button>' +
-              '<button class="rec-mode-btn' + (inputMode === 'nl' ? ' active' : '') + '" data-rec-mode="nl">一句话快记</button>' +
-            '</div>') +
+        '<div class="sheet-title">' + (isEdit ? '编辑账目' : '记一笔') + '</div>' +
         (isEdit
           ? '<button class="sheet-act-btn danger" id="recDelete">删除</button>'
           : '<span style="width:42px"></span>');
-
-      document.getElementById('recCancel').onclick = closeSheet;
-      const delBtn = document.getElementById('recDelete');
-      if (delBtn) {
-        delBtn.onclick = () => {
-          haptic();
-          closeSheet();
-          deleteRecordWithUndo(existing.id);
-        };
-      }
-      head.querySelectorAll('[data-rec-mode]').forEach(btn => {
-        btn.onclick = () => {
-          const m = btn.dataset.recMode;
-          if (m && m !== inputMode) {
-            haptic();
-            inputMode = m;
-            if (inputMode === 'nl') {
-              document.getElementById('sheetBox').classList.remove('sheet-rec');
-              applyNlParse();
-            } else {
-              document.getElementById('sheetBox').classList.add('sheet-rec');
-              if (draft.cents > 0) {
-                expr = (draft.cents / 100).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
-              }
-            }
-            renderContent(body, head);
-          }
-        };
-      });
-
-      if (inputMode === 'nl' && !isEdit) {
-        const samples = ['午饭黄焖鸡 24', '昨天打车去南站 35.5', '收到兼职工资 800', '买奶茶 18 仅自己'];
-        body.innerHTML =
-          '<div class="nl-wrap">' +
-            '<div class="nl-input-card">' +
-              '<textarea class="nl-textarea" id="nlInputBox" placeholder="说一句大白话，或直接用输入法语音转文字…&#10;例如：午饭黄焖鸡 24 / 昨天打车去南站 35.5">' + esc(nlText) + '</textarea>' +
-              '<div class="nl-input-foot">' +
-                '<span>本地极速识别 · 支持日期/分类/仅自己</span>' +
-                '<button class="nl-clear-btn" id="nlClearBtn" style="display:' + (nlText ? '' : 'none') + '">清空</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="nl-samples">' +
-              samples.map(sp => '<button class="nl-sample-chip" data-nl-sample="' + esc(sp) + '">' + esc(sp) + '</button>').join('') +
-            '</div>' +
-            '<div id="nlPreviewMount"></div>' +
-          '</div>';
-
-        const ta = document.getElementById('nlInputBox');
-        const clr = document.getElementById('nlClearBtn');
-        ta.addEventListener('input', () => {
-          nlText = ta.value;
-          if (clr) clr.style.display = nlText ? '' : 'none';
-          nlManualOverride = { type: false, cat: false, date: false, isPrivate: false, note: false };
-          applyNlParse();
-          renderNlPreview(body, head);
-        });
-        if (clr) {
-          clr.onclick = () => {
-            haptic();
-            nlText = '';
-            ta.value = '';
-            clr.style.display = 'none';
-            nlManualOverride = { type: false, cat: false, date: false, isPrivate: false, note: false };
-            applyNlParse();
-            renderNlPreview(body, head);
-            ta.focus();
-          };
-        }
-        body.querySelectorAll('[data-nl-sample]').forEach(btn => {
-          btn.onclick = () => {
-            haptic();
-            nlText = btn.dataset.nlSample;
-            ta.value = nlText;
-            if (clr) clr.style.display = '';
-            nlManualOverride = { type: false, cat: false, date: false, isPrivate: false, note: false };
-            applyNlParse();
-            renderNlPreview(body, head);
-          };
-        });
-        renderNlPreview(body, head);
-        setTimeout(() => { if (ta) ta.focus(); }, 120);
-        return;
-      }
 
       const catGridHtml =
         '<div class="cat-grid compact">' +
@@ -8929,6 +7528,55 @@ input, textarea {
           '</div>' +
         '</div>';
 
+      document.getElementById('recCancel').onclick = closeSheet;
+      const delBtn = document.getElementById('recDelete');
+      if (delBtn) {
+        delBtn.onclick = () => {
+          haptic();
+          closeSheet();
+          deleteRecordWithUndo(existing.id);
+        };
+      }
+
+      function commitRecord(keepOpen) {
+        const cents = evalExpr(expr);
+        if (cents <= 0) {
+          toast('请输入大于 0 的金额');
+          return;
+        }
+        const rec = {
+          id: isEdit ? existing.id : uid('r'),
+          type: draft.type === 'income' ? 'income' : 'expense',
+          cat: draft.cat,
+          cents,
+          note: draft.note.trim(),
+          date: draft.date || todayStr(),
+          ts: isEdit ? existing.ts : Date.now(),
+          account: 'total',
+          isPrivate: !!draft.isPrivate
+        };
+        state.prefs.lastAccount = 'total';
+        if (isEdit) {
+          state.records = state.records.map(x => x.id === existing.id ? rec : x);
+        } else {
+          state.records.push(rec);
+          state.ledgerMonth = monthOf(rec.date);
+          state.lastAddedRecId = rec.id;
+        }
+        persistAll();
+        if (keepOpen) {
+          expr = '0';
+          draft.note = '';
+          renderActiveTab();
+          renderContent(body, head);
+          toast('已记一笔，继续记');
+        } else {
+          closeSheet();
+          renderActiveTab();
+          toast(isEdit ? '已更新' : '已记一笔');
+        }
+      }
+
       body.querySelectorAll('[data-type]').forEach(b => {
         b.onclick = () => {
           draft.type = b.dataset.type;
@@ -8966,9 +7614,9 @@ input, textarea {
       };
       document.getElementById('recNote').oninput = e => { draft.note = e.target.value; };
 
-      document.getElementById('btnRecSave').onclick = () => { haptic(); commitRecord(false, body, head); };
+      document.getElementById('btnRecSave').onclick = () => { haptic(); commitRecord(false); };
       const againBtn = document.getElementById('btnRecAgain');
-      if (againBtn) againBtn.onclick = () => { haptic(); commitRecord(true, body, head); };
+      if (againBtn) againBtn.onclick = () => { haptic(); commitRecord(true); };
 
       function syncExprUI() {
         const exprEl = document.getElementById('recExpr');
@@ -9033,316 +7681,6 @@ input, textarea {
   }
 
   /* ======================== 10. Tab 2: 统计 (Stats) ======================== */
-  function computeMaxRecordStreak(recsArg) {
-    const dates = Array.from(new Set(
-      (recsArg || state.records).filter(r => r.type !== 'transfer' && r.date).map(r => r.date)
-    )).sort();
-    if (!dates.length) return 0;
-    let best = 1, cur = 1;
-    for (let i = 1; i < dates.length; i++) {
-      if (addDaysStr(dates[i - 1], 1) === dates[i]) {
-        cur++;
-        if (cur > best) best = cur;
-      } else {
-        cur = 1;
-      }
-    }
-    return best;
-  }
-
-  function computeMonthNoSpend(ym, recsArg) {
-    const today = todayStr();
-    const curYm = today.slice(0, 7);
-    const totalDays = daysInMonth(ym);
-    if (ym > curYm) return { noSpendDays: 0, elapsedDays: 0, todayExpCents: 0 };
-    const elapsedDays = ym === curYm ? Number(today.slice(8, 10)) : totalDays;
-    const expDaySet = new Set();
-    let todayExpCents = 0;
-    for (const r of (recsArg || [])) {
-      if (r.type !== 'expense' || !r.date) continue;
-      if (r.date === today) todayExpCents += r.cents;
-      if (monthOf(r.date) === ym) {
-        const d = Number(r.date.slice(8, 10));
-        if (d >= 1 && d <= elapsedDays) expDaySet.add(d);
-      }
-    }
-    const noSpendDays = Math.max(0, elapsedDays - expDaySet.size);
-    return { noSpendDays, elapsedDays, todayExpCents };
-  }
-
-  function computeAchievements(scope, allRecs, targetYm, checkinsArg) {
-    const isPartner = scope === 'partner';
-    const pObj = state.coupleRuntime.partner;
-    const today = todayStr();
-    const curYm = today.slice(0, 7);
-    const checkins = Array.isArray(checkinsArg) ? checkinsArg : [];
-    const nonTransfer = (allRecs || []).filter(r => r.type !== 'transfer');
-    const curStreak = computeRecordStreak(nonTransfer);
-    const maxStreak = Math.max(curStreak, computeMaxRecordStreak(nonTransfer));
-    const totalCount = nonTransfer.length;
-
-    // 单月无消费日（仅当有记录或打卡时才计入有效活跃期）
-    const activeYm = targetYm <= curYm ? targetYm : curYm;
-    const curMonthNs = computeMonthNoSpend(activeYm, nonTransfer);
-    const hasActivity = totalCount > 0 || checkins.length > 0;
-    let bestNoSpend = hasActivity ? curMonthNs.noSpendDays : 0;
-    if (nonTransfer.length) {
-      let minYm = curYm;
-      for (const r of nonTransfer) {
-        const rym = monthOf(r.date);
-        if (rym && rym < minYm) minYm = rym;
-      }
-      let cursor = minYm;
-      let guard = 0;
-      while (cursor <= curYm && guard < 36) {
-        const res = computeMonthNoSpend(cursor, nonTransfer);
-        if (res.noSpendDays > bestNoSpend) bestNoSpend = res.noSpendDays;
-        cursor = shiftMonth(cursor, 1);
-        guard++;
-      }
-    }
-
-    // 预算守门员
-    const budget = isPartner ? Number((pObj && pObj.monthBudget) || 0) : (state.prefs.monthlyBudgetCents || 0);
-    let budgetUnlocked = false;
-    let budgetDetail = '在设置中开启每月预算后自动追踪';
-    let budgetPct = 0;
-    if (budget > 0) {
-      const monthExpMap = new Map();
-      for (const r of nonTransfer) {
-        if (r.type === 'expense') {
-          const rym = monthOf(r.date);
-          monthExpMap.set(rym, (monthExpMap.get(rym) || 0) + r.cents);
-        }
-      }
-      // 检查历史完整月（有支出记录且 <= 预算）
-      let guardedMonths = 0;
-      monthExpMap.forEach((cents, rym) => {
-        if (rym < curYm && cents > 0 && cents <= budget) guardedMonths++;
-      });
-      const thisMonthExp = monthExpMap.get(curYm) || 0;
-      const todayDay = Number(today.slice(8, 10));
-      if (guardedMonths > 0) {
-        budgetUnlocked = true;
-        budgetPct = 100;
-        budgetDetail = '已成功守住 ' + guardedMonths + ' 个完整月预算';
-      } else if (thisMonthExp <= budget && todayDay >= 15 && nonTransfer.some(r => monthOf(r.date) === curYm)) {
-        budgetUnlocked = true;
-        budgetPct = 100;
-        budgetDetail = '本月已过半且支出 ¥' + fmtCents(thisMonthExp) + ' 稳控在预算内';
-      } else if (thisMonthExp <= budget) {
-        budgetPct = Math.min(95, Math.round((todayDay / 15) * 100));
-        budgetDetail = '本月已花 ¥' + fmtCents(thisMonthExp) + ' / 预算 ¥' + fmtCents(budget);
-      } else {
-        budgetPct = 20;
-        budgetDetail = '本月已超支 ¥' + fmtCents(thisMonthExp - budget) + '，下月再战';
-      }
-    }
-
-    const coupleSynced = !!(state.couple.enabled && (state.couple.lastSyncAt > 0 || state.coupleRuntime.partner));
-
-    return [
-      {
-        id: 'streak7',
-        name: '七日连记',
-        ico: 'flame',
-        color: 'var(--orange)',
-        unlocked: maxStreak >= 7,
-        pct: Math.min(100, Math.round((maxStreak / 7) * 100)),
-        shortProg: maxStreak >= 7 ? '已达成' : (maxStreak + '/7天'),
-        desc: '连续 7 天坚持记录收支，养成轻量记账习惯。',
-        metric: '当前连续 ' + curStreak + ' 天 · 历史最长 ' + maxStreak + ' 天'
-      },
-      {
-        id: 'streak30',
-        name: '月度坚守',
-        ico: 'star',
-        color: 'var(--purple)',
-        unlocked: maxStreak >= 30,
-        pct: Math.min(100, Math.round((maxStreak / 30) * 100)),
-        shortProg: maxStreak >= 30 ? '已达成' : (maxStreak + '/30天'),
-        desc: '连续 30 天不断签，财务清晰尽在掌握。',
-        metric: '当前连续 ' + curStreak + ' 天 · 历史最长 ' + maxStreak + ' 天'
-      },
-      {
-        id: 'nospend5',
-        name: '无消费达人',
-        ico: 'leaf',
-        color: 'var(--green)',
-        unlocked: hasActivity && bestNoSpend >= 5,
-        pct: hasActivity ? Math.min(100, Math.round((bestNoSpend / 5) * 100)) : 0,
-        shortProg: (hasActivity && bestNoSpend >= 5) ? '已达成' : (bestNoSpend + '/5天'),
-        desc: '单月达成 5 天零消费日，享受克制与自由。',
-        metric: '本月无消费 ' + curMonthNs.noSpendDays + ' 天 · 累计主动打卡 ' + checkins.length + ' 次'
-      },
-      {
-        id: 'budget',
-        name: '预算守门员',
-        ico: 'shield',
-        color: 'var(--tint)',
-        unlocked: budgetUnlocked,
-        pct: budgetPct,
-        shortProg: budgetUnlocked ? '已达成' : (budget > 0 ? budgetPct + '%' : '未设预算'),
-        desc: '设置月度支出预算并稳稳将花销控制在红线之内。',
-        metric: budgetDetail
-      },
-      {
-        id: 'count100',
-        name: '百笔里程碑',
-        ico: 'award',
-        color: 'var(--teal)',
-        unlocked: totalCount >= 100,
-        pct: Math.min(100, Math.round((totalCount / 100) * 100)),
-        shortProg: totalCount >= 100 ? '已达成' : (totalCount + '/100笔'),
-        desc: '累计记录满 100 笔账单，每一笔都是生活的注脚。',
-        metric: '已累计记录 ' + totalCount + ' 笔收支'
-      },
-      {
-        id: 'coupleSync',
-        name: '双人默契',
-        ico: 'heart',
-        color: 'var(--pink)',
-        unlocked: coupleSynced,
-        pct: coupleSynced ? 100 : (state.couple.enabled ? 50 : 0),
-        shortProg: coupleSynced ? '已达成' : '待开启',
-        desc: '开启双人空间并完成云端同步，一起经营共同账本。',
-        metric: coupleSynced ? '双人空间已联通并完成同步' : '在设置中开启双人空间即可点亮'
-      }
-    ];
-  }
-
-  function renderAchvMedalSvg(item, size) {
-    const s = size || 48;
-    const r = (s / 2) - 4;
-    const circ = 2 * Math.PI * r;
-    const dash = ((item.pct / 100) * circ).toFixed(2);
-    const strokeCol = item.unlocked ? item.color : 'var(--label-3)';
-    const bgFill = item.unlocked ? item.color : 'var(--fill)';
-    const bgOpacity = item.unlocked ? '0.13' : '0.65';
-    return (
-      '<svg class="achv-medal-ring" width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + ' ' + s + '">' +
-        '<circle cx="' + (s / 2) + '" cy="' + (s / 2) + '" r="' + r + '" fill="' + bgFill + '" fill-opacity="' + bgOpacity + '" stroke="var(--fill)" stroke-width="3"/>' +
-        '<circle cx="' + (s / 2) + '" cy="' + (s / 2) + '" r="' + r + '" fill="none" stroke="' + strokeCol + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + dash + ' ' + circ.toFixed(2) + '" transform="rotate(-90 ' + (s / 2) + ' ' + (s / 2) + ')"/>' +
-      '</svg>' +
-      '<svg class="svg-ico achv-medal-ico" viewBox="0 0 24 24" style="color:' + (item.unlocked ? item.color : 'var(--label-3)') + '">' + (ICONS[item.ico] || ICONS.award) + '</svg>'
-    );
-  }
-
-  function openAchievementDetail(item) {
-    openSheet('成就详情', '',
-      '<div class="ios-card-pad" style="margin-bottom:0">' +
-        '<div class="achv-detail-hero">' +
-          '<div class="achv-detail-medal">' + renderAchvMedalSvg(item, 82) + '</div>' +
-          '<div style="font-size:18px;font-weight:700;color:var(--label)">' + esc(item.name) + '</div>' +
-          '<div style="font-size:12.5px;font-weight:600;margin-top:4px;color:' + (item.unlocked ? 'var(--green)' : 'var(--label-2)') + '">' + (item.unlocked ? '已点亮徽章' : '进行中 · ' + item.pct + '%') + '</div>' +
-          '<div style="font-size:13.5px;color:var(--label-2);margin-top:10px;line-height:1.5">' + esc(item.desc) + '</div>' +
-          '<div style="width:100%;margin-top:14px">' +
-            '<div class="progress-track"><div class="progress-fill" style="width:' + item.pct + '%;background:' + (item.unlocked ? item.color : 'var(--tint)') + '"></div></div>' +
-            '<div class="tnum" style="font-size:12px;color:var(--label-2);margin-top:6px">' + esc(item.metric) + '</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>'
-    );
-  }
-
-  function renderNoSpendAndAchievementsHtml(scope, allRecs, targetYm) {
-    const isPartner = scope === 'partner';
-    const pObj = state.coupleRuntime.partner;
-    const today = todayStr();
-    const curYm = today.slice(0, 7);
-    const nsYm = targetYm <= curYm ? targetYm : curYm;
-    const [, nsM] = nsYm.split('-').map(Number);
-    const nsInfo = computeMonthNoSpend(nsYm, allRecs);
-    const checkins = isPartner
-      ? (Array.isArray(pObj && pObj.noSpendCheckins) ? pObj.noSpendCheckins : [])
-      : (Array.isArray(state.prefs.noSpendCheckins) ? state.prefs.noSpendCheckins : []);
-    const todayChecked = checkins.includes(today);
-    const achvList = computeAchievements(scope, allRecs, nsYm, checkins);
-    const unlockedCount = achvList.filter(a => a.unlocked).length;
-
-    const ringR = 26, ringC = 2 * Math.PI * ringR;
-    const ringPct = Math.min(1, nsInfo.noSpendDays / 5);
-    const ringDash = (ringPct * ringC).toFixed(2);
-    const ringCol = nsInfo.noSpendDays >= 5 ? 'var(--green)' : 'var(--tint)';
-
-    let actionBtnHtml = '';
-    if (!isPartner) {
-      if (nsInfo.todayExpCents > 0) {
-        actionBtnHtml = '<div class="nospend-btn muted">' + svg('clock') + '<span>今日已消费 ¥' + fmtCents(nsInfo.todayExpCents) + '，明天继续加油</span></div>';
-      } else if (todayChecked) {
-        actionBtnHtml = '<button class="nospend-btn done" id="btnNoSpendCheckin">' + svg('check') + '<span>今日零花钱已打卡</span></button>';
-      } else {
-        actionBtnHtml = '<button class="nospend-btn" id="btnNoSpendCheckin">' + svg('leaf') + '<span>今日零花钱打卡</span></button>';
-      }
-    } else if (todayChecked) {
-      actionBtnHtml = '<div class="nospend-btn done">' + svg('check') + '<span>TA 今日已完成零花钱打卡</span></div>';
-    }
-
-    const html =
-      '<div class="ios-card-pad">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">' +
-          '<span style="font-size:14px;font-weight:600">无消费日 & 记账成就</span>' +
-          '<span class="tnum" style="font-size:12px;color:var(--label-2)">已解锁 ' + unlockedCount + '/' + achvList.length + '</span>' +
-        '</div>' +
-        '<div class="nospend-row">' +
-          '<div class="nospend-ring-wrap">' +
-            '<svg width="64" height="64" viewBox="0 0 64 64">' +
-              '<circle cx="32" cy="32" r="' + ringR + '" fill="none" stroke="var(--fill)" stroke-width="5.5"/>' +
-              '<circle cx="32" cy="32" r="' + ringR + '" fill="none" stroke="' + ringCol + '" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="' + ringDash + ' ' + ringC.toFixed(2) + '" transform="rotate(-90 32 32)"/>' +
-            '</svg>' +
-            '<div class="nospend-ring-center">' +
-              '<span class="nospend-ring-num tnum">' + nsInfo.noSpendDays + '</span>' +
-              '<span class="nospend-ring-unit">天</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="nospend-main">' +
-            '<div class="nospend-title">' + nsM + '月无消费日 · ' + nsInfo.noSpendDays + ' 天</div>' +
-            '<div class="nospend-sub tnum">本月已过 ' + nsInfo.elapsedDays + ' 天，目标 5 天零花钱' + (nsInfo.noSpendDays >= 5 ? '（已达标）' : '') + '</div>' +
-            actionBtnHtml +
-          '</div>' +
-        '</div>' +
-        '<div class="achv-grid">' +
-          achvList.map(a =>
-            '<button class="achv-item' + (a.unlocked ? ' unlocked' : '') + '" data-achv-id="' + esc(a.id) + '">' +
-              '<div class="achv-medal">' + renderAchvMedalSvg(a, 48) + '</div>' +
-              '<div class="achv-name">' + esc(a.name) + '</div>' +
-              '<div class="achv-prog-txt tnum">' + esc(a.shortProg) + '</div>' +
-            '</button>'
-          ).join('') +
-        '</div>' +
-      '</div>';
-
-    return { html, achvList };
-  }
-
-  function bindNoSpendAndAchievements(pane, achvList) {
-    const chkBtn = pane.querySelector('#btnNoSpendCheckin');
-    if (chkBtn) {
-      chkBtn.onclick = () => {
-        haptic();
-        const today = todayStr();
-        if (!Array.isArray(state.prefs.noSpendCheckins)) state.prefs.noSpendCheckins = [];
-        if (state.prefs.noSpendCheckins.includes(today)) {
-          toast('今日已完成零花钱打卡');
-          return;
-        }
-        state.prefs.noSpendCheckins.push(today);
-        state.prefs.noSpendCheckins = Array.from(new Set(state.prefs.noSpendCheckins)).sort();
-        persistAll();
-        renderStats();
-        toast('今日零花钱打卡成功');
-      };
-    }
-    pane.querySelectorAll('[data-achv-id]').forEach(btn => {
-      btn.onclick = () => {
-        const item = achvList.find(a => a.id === btn.dataset.achvId);
-        if (!item) return;
-        haptic();
-        openAchievementDetail(item);
-      };
-    });
-  }
-
   function renderCoupleStatsComparison(pane, isMonth, keyLabel) {
     const myRecs = state.records;
     const herRecs = getViewRecords('partner');
@@ -9397,34 +7735,6 @@ input, textarea {
       .slice(0, 8);
     const maxCatVal = Math.max(1, ...catRows.map(c => Math.max(c.me, c.her)));
 
-    const nsTargetYm = isMonth ? state.statsMonth : todayD.slice(0, 7);
-    const myNs = computeMonthNoSpend(nsTargetYm, myRecs);
-    const herNs = computeMonthNoSpend(nsTargetYm, herRecs);
-    const myAchv = computeAchievements('self', myRecs, nsTargetYm, state.prefs.noSpendCheckins);
-    const pObj = state.coupleRuntime.partner;
-    const herAchv = computeAchievements('partner', herRecs, nsTargetYm, Array.isArray(pObj && pObj.noSpendCheckins) ? pObj.noSpendCheckins : []);
-    const myUnlocked = myAchv.filter(a => a.unlocked).length;
-    const herUnlocked = herAchv.filter(a => a.unlocked).length;
-    const coupleAchvCardHtml =
-      '<div class="ios-card-pad">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
-          '<span style="font-size:14px;font-weight:600">双人无消费日 & 成就概览</span>' +
-          '<span class="tnum" style="font-size:12px;color:var(--label-2)">' + Number(nsTargetYm.slice(5, 7)) + '月</span>' +
-        '</div>' +
-        '<div class="couple-cmp-grid" style="margin-bottom:0">' +
-          '<div class="couple-cmp-card">' +
-            '<div class="couple-cmp-head"><img class="couple-ava" src="' + getMyAvatar() + '" alt=""><span class="couple-cmp-name">' + esc(myName) + '</span></div>' +
-            '<div class="couple-cmp-val tnum" style="color:var(--green)">' + myNs.noSpendDays + ' 天</div>' +
-            '<div class="couple-cmp-sub tnum">无消费日 · 成就 ' + myUnlocked + '/' + myAchv.length + '</div>' +
-          '</div>' +
-          '<div class="couple-cmp-card">' +
-            '<div class="couple-cmp-head"><img class="couple-ava" src="' + getPartnerAvatar() + '" alt=""><span class="couple-cmp-name">' + esc(herName) + '</span></div>' +
-            '<div class="couple-cmp-val tnum" style="color:var(--green)">' + herNs.noSpendDays + ' 天</div>' +
-            '<div class="couple-cmp-sub tnum">无消费日 · 成就 ' + herUnlocked + '/' + herAchv.length + '</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-
     pane.innerHTML =
       '<div class="large-title-wrap">' +
         '<h1 class="large-title">统计</h1>' +
@@ -9470,7 +7780,6 @@ input, textarea {
         '</div>' +
         '<div class="summary-quote" style="margin-top:0">' + esc(winnerHint) + '</div>' +
       '</div>' +
-      coupleAchvCardHtml +
       '<div class="group-header"><span>分类对比排行</span><span style="font-size:11.5px;color:var(--label-2)">蓝 ' + esc(myName) + ' · 粉 ' + esc(herName) + '</span></div>' +
       (catRows.length
         ? '<div class="ios-card">' +
@@ -9747,8 +8056,6 @@ input, textarea {
         '</div>' +
       '</div>';
 
-    const nsAchvBundle = renderNoSpendAndAchievementsHtml(scope, allRecs, isMonth ? state.statsMonth : todayD.slice(0, 7));
-
     pane.innerHTML =
       '<div class="large-title-wrap">' +
         '<h1 class="large-title">统计</h1>' +
@@ -9781,14 +8088,12 @@ input, textarea {
         (summaryQuote ? '<div class="summary-quote">' + summaryQuote + '</div>' : '') +
       '</div>' +
       insightHtml +
-      nsAchvBundle.html +
       heatmapHtml +
       (total > 0 ? '<div class="ios-card-pad"><div style="font-size:14px;font-weight:600;margin-bottom:8px">分类占比</div>' + donutSvg + '</div>' : '') +
       '<div class="group-header"><span>分类排行（点击看明细）</span>' + (isPartner ? '' : '<button class="sheet-act-btn" style="font-size:13px;padding:0" id="btnBudgetQuick">月预算设置</button>') + '</div>' +
       rankHtml;
 
     bindCoupleSwitchBar(pane);
-    bindNoSpendAndAchievements(pane, nsAchvBundle.achvList);
     animateMoney(document.getElementById('stHeroTotal'), 'statsTotal_' + scope, total, '¥');
 
     pane.querySelectorAll('[data-hm-date]').forEach(btn => {
@@ -12073,7 +10378,7 @@ input, textarea {
         '<div style="font-size:12.5px;color:var(--label-2);margin-bottom:10px;padding:0 2px">长期记忆会随双人空间同步（上限 40 条），让 AI 越聊越懂你们的习惯与约定。</div>' +
         '<div class="form-card" style="margin-bottom:12px">' +
           '<div class="form-row">' +
-            '<input class="form-input" style="text-align:left" id="aiNewMemInp" placeholder="手动添加一条记忆，如：对方不吃香菜...">' +
+            '<input class="form-input" style="text-align:left" id="aiNewMemInp" placeholder="添加一条长期记忆...">' +
             '<button class="ios-chip active" id="aiAddMemBtn" style="flex-shrink:0">记住</button>' +
           '</div>' +
         '</div>' +
@@ -12250,17 +10555,10 @@ input, textarea {
     const guideHtml = !state.aiCfg.apiKey
       ? '<div class="ai-guide-card">' +
           '<div class="ai-guide-title">' + svg('sparkles') + '<span>配置 AI 管家后即可开聊</span></div>' +
-          '<div class="ai-guide-desc">支持阿里云百炼 <b>deepseek-v4.1-flash</b>（国内免梯子直连）。配好后在群里发一句话就能自动拆多笔记账、派 TA 提醒或查账复盘，支持双人空间加密共享密钥。</div>' +
+          '<div class="ai-guide-desc">支持阿里云百炼 <b>deepseek-v4.1-flash</b>，支持双人空间加密共享密钥。</div>' +
           '<button class="ios-btn primary" id="btnAiGoSetup" style="margin-top:4px;padding:10px 18px;width:auto;font-size:14px">前往设置 · 配置 API Key</button>' +
         '</div>'
       : '';
-
-    const quickPrompts = [
-      '午饭黄焖鸡 24，下午奶茶 18',
-      '帮我看看这个月花了多少',
-      '明天提醒我取快递',
-      '提醒' + partnerName + '晚上记得喝热水'
-    ];
 
     const msgsHtml = msgs.length
       ? msgs.map(m => {
@@ -12293,11 +10591,10 @@ input, textarea {
             '</div>'
           );
         }).join('')
-      : '<div class="ios-card"><div class="empty-state" style="padding:28px 18px">' +
+      : '<div class="empty-state" style="padding:56px 18px">' +
           svg('sparkles') +
-          '<div class="empty-title">欢迎来到「' + esc(myName) + ' · ' + esc(partnerName) + ' · AI」三人群</div>' +
-          '<div class="empty-sub">每发一句话 AI 都会贴心回复，自动拆多笔记账、记待办、派 TA 提醒，还能帮你复盘账单。</div>' +
-        '</div></div>';
+          '<div class="empty-title">' + esc(myName) + ' · ' + esc(partnerName) + ' · AI</div>' +
+        '</div>';
 
     const typingHtml = state.aiSending
       ? '<div class="ai-msg-row">' +
@@ -12318,9 +10615,6 @@ input, textarea {
         '</div>' +
       '</div>' +
       guideHtml +
-      '<div class="ai-quick-prompts">' +
-        quickPrompts.map(q => '<button class="ai-quick-chip" data-ai-prompt="' + esc(q) + '">' + esc(q) + '</button>').join('') +
-      '</div>' +
       '<div class="ai-chat-feed" id="aiChatFeed">' +
         msgsHtml +
         typingHtml +
@@ -12345,12 +10639,6 @@ input, textarea {
       syncAiChatPush();
       toast('已清空聊天（长期记忆已保留）');
     };
-    pane.querySelectorAll('[data-ai-prompt]').forEach(btn => {
-      btn.onclick = () => {
-        const inp = document.getElementById('aiChatInp');
-        if (inp) { inp.value = btn.dataset.aiPrompt; inp.focus(); }
-      };
-    });
     pane.querySelectorAll('[data-ai-undo-card]').forEach(btn => {
       btn.onclick = () => {
         undoAiActionCard(btn.dataset.aiUndoMsg, btn.dataset.aiUndoCard);
@@ -12406,14 +10694,6 @@ input, textarea {
             svg('refresh', 'chevron') +
           '</div>'
         ) : '') +
-      '</div>' +
-      '<div class="group-header"><span>AI 助手</span></div>' +
-      '<div class="ios-card">' +
-        '<div class="ios-row plain ios-row-tap" id="setAiRow">' +
-          '<div class="cat-badge solid" style="width:34px;height:34px;border-radius:10px;background-color:var(--tint)">' + svg('sparkles') + '</div>' +
-          '<div class="row-main"><div class="row-title">AI 助手配置</div><div class="row-sub">' + (state.aiCfg.apiKey ? ('已配置 · ' + esc(state.aiCfg.model || DEFAULT_AI_MODEL) + (state.aiCfg.shareKeyInCouple ? ' · 双人共享密钥' : '')) : '配置阿里云百炼 API Key（默认 deepseek-v4.1-flash）') + '</div></div>' +
-          svg('chev', 'chevron') +
-        '</div>' +
       '</div>' +
       '<div class="group-header"><span>外观与预算</span></div>' +
       '<div class="ios-card">' +
@@ -12486,7 +10766,6 @@ input, textarea {
       '</div>',
       body => {
         document.getElementById('setCoupleRow').onclick = openCoupleSettings;
-        document.getElementById('setAiRow').onclick = openAiSettings;
         const syncNowBtn = document.getElementById('btnCoupleSyncNow');
         if (syncNowBtn) {
           syncNowBtn.onclick = async () => {
@@ -12860,9 +11139,6 @@ input, textarea {
           if (v === 'added' || v === 'skipped') rd[k] = v;
         }
         state.prefs.recurringDone = rd;
-      }
-      if (Array.isArray(rawPrefs.noSpendCheckins)) {
-        state.prefs.noSpendCheckins = Array.from(new Set(rawPrefs.noSpendCheckins.map(x => String(x || '')).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort();
       }
     }
     migrateToSingleAsset();
