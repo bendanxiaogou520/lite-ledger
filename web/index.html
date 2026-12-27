@@ -519,7 +519,7 @@ input, textarea {
     0 2px 8px rgba(15, 23, 42, 0.05),
     inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: stretch;
   overflow: hidden;
 }
@@ -538,7 +538,7 @@ input, textarea {
   top: 5px;
   bottom: 5px;
   left: 5px;
-  width: calc((100% - 10px) / 4);
+  width: calc((100% - 10px) / 5);
   border-radius: 9999px;
   z-index: 0;
   pointer-events: none;
@@ -3341,38 +3341,17 @@ input, textarea {
   font-family: inherit;
 }
 
-/* 2. 苹果日历账单视图 + 批量整理模式 */
+/* 2. 苹果日历账单视图 */
 .ledger-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
   margin-bottom: 12px;
 }
 .ledger-toolbar .segmented {
-  flex: 1;
-  max-width: 184px;
+  width: 184px;
 }
-.ledger-batch-btn {
-  border: none;
-  background: var(--surface);
-  color: var(--tint);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 7px 13px;
-  border-radius: 99px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-.ledger-batch-btn:active { opacity: 0.7; }
-.ledger-batch-btn.active {
-  background: var(--tint);
-  color: #fff;
-}
-.ledger-batch-btn .svg-ico { width: 14px; height: 14px; }
 
 .cal-card {
   background: var(--surface);
@@ -3468,90 +3447,6 @@ input, textarea {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-}
-
-/* 批量整理模式 */
-.batch-banner {
-  background: var(--surface);
-  border-radius: 14px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.batch-banner-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--label);
-}
-.batch-banner-acts {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.batch-check {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1.5px solid var(--label-3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: background 0.16s ease, border-color 0.16s ease;
-}
-.batch-check.checked {
-  background: var(--tint);
-  border-color: var(--tint);
-  color: #fff;
-}
-.batch-check .svg-ico { width: 13px; height: 13px; stroke-width: 2.6; }
-
-.batch-action-bar {
-  position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: calc(14px + var(--nb-h, 0px));
-  background: var(--glass);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  backdrop-filter: saturate(180%) blur(24px);
-  border: 0.5px solid var(--sep);
-  border-radius: 22px;
-  padding: 8px 10px;
-  display: none;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
-  z-index: 95;
-}
-.batch-action-bar.show {
-  display: grid;
-}
-.batch-act-btn {
-  border: none;
-  background: transparent;
-  color: var(--tint);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 6px 4px;
-  border-radius: 14px;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.batch-act-btn:active { background: var(--fill); }
-.batch-act-btn.danger { color: var(--red); }
-.batch-act-btn:disabled { opacity: 0.35; pointer-events: none; }
-.batch-act-btn .svg-ico { width: 20px; height: 20px; }
-body.batch-mode .bottom-dock {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(20px);
 }
 
 /* 3. 无消费日打卡 & Apple Fitness 风记账成就 */
@@ -3707,6 +3602,316 @@ body.batch-mode .bottom-dock {
   position: relative;
   z-index: 1;
 }
+
+/* ==================== v1.5.0 AI 三人群聊样式 ==================== */
+.ai-head-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-pill-btn {
+  border: none;
+  background: var(--surface);
+  color: var(--tint);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 99px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ai-pill-btn.muted { color: var(--label-2); font-weight: 500; }
+.ai-pill-btn:active { opacity: 0.72; }
+.ai-pill-btn .svg-ico { width: 14px; height: 14px; }
+
+.ai-guide-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ai-guide-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--label);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-guide-desc {
+  font-size: 13.5px;
+  color: var(--label-2);
+  line-height: 1.5;
+}
+
+.ai-chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 84px;
+}
+.ai-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.ai-msg-row.mine {
+  flex-direction: row-reverse;
+}
+.ai-ava {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--fill);
+}
+.ai-ava-bot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--tint);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ai-ava-bot .svg-ico { width: 18px; height: 18px; }
+.ai-msg-col {
+  max-width: calc(100% - 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+}
+.ai-msg-row.mine .ai-msg-col {
+  align-items: flex-end;
+}
+.ai-msg-meta {
+  font-size: 11px;
+  color: var(--label-2);
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ai-bubble {
+  background: var(--surface);
+  color: var(--label);
+  border-radius: 18px;
+  border-top-left-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  line-height: 1.52;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ai-msg-row.mine .ai-bubble {
+  background: var(--tint);
+  color: #fff;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 6px;
+}
+.ai-think-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--tint);
+  background: var(--tint-soft);
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.ai-act-cards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+.ai-act-card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ai-act-card.undone {
+  opacity: 0.52;
+}
+.ai-act-main {
+  flex: 1;
+  min-width: 0;
+}
+.ai-act-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ai-act-sub {
+  font-size: 11.5px;
+  color: var(--label-2);
+  margin-top: 1px;
+}
+.ai-act-amt {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--label);
+  flex-shrink: 0;
+}
+.ai-act-amt.income { color: var(--green); }
+.ai-undo-btn {
+  border: none;
+  background: var(--fill);
+  color: var(--label-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ai-undo-btn:active { opacity: 0.7; }
+.ai-undo-btn.done {
+  background: transparent;
+  color: var(--label-3);
+  cursor: default;
+}
+.ai-mem-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--tint);
+  background: var(--tint-soft);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.ai-mem-note .svg-ico { width: 13px; height: 13px; }
+
+.ai-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+}
+.ai-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--label-3);
+  animation: aiDotPulse 1.2s infinite ease-in-out;
+}
+.ai-typing span:nth-child(2) { animation-delay: 0.18s; }
+.ai-typing span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes aiDotPulse {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1.1); }
+}
+
+.ai-composer-wrap {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(max(var(--nb-h, 0px), env(safe-area-inset-bottom, 0px)) + 80px);
+  max-width: 440px;
+  margin: 0 auto;
+  z-index: 44;
+  display: none;
+}
+.ai-composer-wrap.show {
+  display: block;
+}
+.ai-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border: 0.5px solid var(--sep);
+  border-radius: 999px;
+  padding: 6px 6px 6px 8px;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+}
+.ai-think-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--label-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.ai-think-btn.active {
+  background: var(--tint-soft);
+  color: var(--tint);
+}
+.ai-think-btn .svg-ico { width: 18px; height: 18px; }
+.ai-composer-inp {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--label);
+  font-size: 14.5px;
+  font-family: inherit;
+  padding: 6px 2px;
+}
+.ai-composer-inp::placeholder { color: var(--label-3); }
+.ai-send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--tint);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ai-send-btn:disabled { opacity: 0.4; }
+.ai-send-btn .svg-ico { width: 17px; height: 17px; }
+.ai-quick-prompts {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 12px;
+  padding: 2px 0;
+}
+.ai-quick-prompts::-webkit-scrollbar { display: none; }
+.ai-quick-chip {
+  flex-shrink: 0;
+  border: none;
+  background: var(--surface);
+  color: var(--label-2);
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.ai-quick-chip:active { background: var(--fill); }
 </style>
 </head>
 <body>
@@ -3729,7 +3934,20 @@ body.batch-mode .bottom-dock {
   <section class="tab-pane" id="pane-stats"></section>
   <section class="tab-pane" id="pane-assets"></section>
   <section class="tab-pane" id="pane-tasks"></section>
+  <section class="tab-pane" id="pane-ai"></section>
 </main>
+
+<div class="ai-composer-wrap" id="aiComposerWrap">
+  <div class="ai-composer">
+    <button class="ai-think-btn" id="aiThinkToggle" aria-label="深度思考" title="深度思考（关闭时极速秒回）">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"/></svg>
+    </button>
+    <input class="ai-composer-inp" id="aiChatInp" type="text" placeholder="说句话记账、记待办或查账..." autocomplete="off">
+    <button class="ai-send-btn" id="aiSendBtn" aria-label="发送">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </div>
+</div>
 
 <div class="bottom-dock">
   <nav class="tabbar" id="bottomNav">
@@ -3749,6 +3967,10 @@ body.batch-mode .bottom-dock {
     <button class="tabbar-item" data-tab="tasks">
       <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>待办</span>
+    </button>
+    <button class="tabbar-item" data-tab="ai">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.9L12 16l-1.8-4.6L5.5 9.5l4.7-1.9z"/><path d="M19 16l.8 2 .2.2 2 .8-2 .8-.2.2-.8 2-.8-2-.2-.2-2-.8 2-.8.2-.2z"/></svg>
+      <span>AI</span>
     </button>
   </nav>
   <button class="smart-fab" id="smartFab" aria-label="新增">
@@ -3774,21 +3996,6 @@ body.batch-mode .bottom-dock {
 
 <div class="ctx-backdrop" id="ctxBackdrop">
   <div class="ctx-card" id="ctxCard"></div>
-</div>
-
-<div class="batch-action-bar" id="batchActionBar">
-  <button class="batch-act-btn" id="batchBtnCat" disabled>
-    <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-    <span>改分类</span>
-  </button>
-  <button class="batch-act-btn" id="batchBtnPriv" disabled>
-    <svg class="svg-ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-    <span>隐私切换</span>
-  </button>
-  <button class="batch-act-btn danger" id="batchBtnDel" disabled>
-    <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
-    <span>删除</span>
-  </button>
 </div>
 
 <div class="undo-bar" id="undoBar">
@@ -3824,8 +4031,13 @@ body.batch-mode .bottom-dock {
     TASKS: 'liteledger_tasks',
     PREFS: 'liteledger_prefs',
     COUPLE: 'liteledger_couple_v1',
-    ANNIV: 'liteledger_anniv_v1'
+    ANNIV: 'liteledger_anniv_v1',
+    AI_CFG: 'liteledger_ai_cfg_v1',
+    AI_CHAT: 'liteledger_ai_chat_v1'
   };
+
+  const DEFAULT_AI_ENDPOINT = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions';
+  const DEFAULT_AI_MODEL = 'deepseek-v4.1-flash';
 
   const _avatarSvgCache = new Map();
   function makeRoleAvatarSvg(role, name) {
@@ -3935,7 +4147,9 @@ body.batch-mode .bottom-dock {
     leaf:    '<path d="M19 5c-7 0-12 4.5-12 11.5 0 1.2.3 2.5.8 3.5 1.3-3.5 4.2-6.5 8.2-8.5-2.8 2.4-4.7 5-5.6 7.5 5.2-.2 9.6-4.2 9.6-10.5 0-1.3-.3-2.5-1-3.5z"/>',
     layers:  '<path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M2 16l10 5 10-5"/><path d="M2 12l10 5 10-5"/>',
     bolt:    '<path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/>',
-    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/>'
+    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/>',
+    book:    '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    brain:   '<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"/>'
   };
 
   const CAT_GLYPHS = {
@@ -4437,9 +4651,21 @@ body.batch-mode .bottom-dock {
     ledgerMonth: todayStr().slice(0, 7),
     ledgerViewMode: 'list', // 'list' | 'calendar'
     ledgerCalDate: todayStr(),
-    ledgerBatchMode: false,
-    ledgerSelectedIds: new Set(),
     ledgerSearchOpen: false,
+    aiCfg: {
+      apiKey: '',
+      endpoint: DEFAULT_AI_ENDPOINT,
+      model: DEFAULT_AI_MODEL,
+      shareKeyInCouple: false,
+      thinkingEnabled: false
+    },
+    aiChat: {
+      messages: [],
+      memories: [],
+      clearedBefore: 0,
+      updatedAt: 0
+    },
+    aiSending: false,
     ledgerQuery: '',
     ledgerFilterType: 'all', // 'all' | 'expense' | 'income' | 'private'
     ledgerFilterCat: '',
@@ -4582,6 +4808,8 @@ body.batch-mode .bottom-dock {
     state.anniversaries = (ann && Array.isArray(ann.items))
       ? ann.items.map(normAnniversary).filter(Boolean)
       : [];
+
+    loadAiState();
 
     if (migrateToSingleAsset() || hadExtraLists || hadNonInboxTask) {
       persistAll(true);
@@ -5262,9 +5490,12 @@ body.batch-mode .bottom-dock {
 
   function updateFabVisibility() {
     const fab = document.getElementById('smartFab');
-    if (!fab) return;
-    const scope = getCoupleScope();
-    fab.style.display = (scope === 'self') ? '' : 'none';
+    if (fab) {
+      const scope = getCoupleScope();
+      fab.style.display = (scope === 'self' && state.tab !== 'ai') ? '' : 'none';
+    }
+    const comp = document.getElementById('aiComposerWrap');
+    if (comp) comp.classList.toggle('show', state.tab === 'ai');
   }
 
   function getViewRecords(scope) {
@@ -6177,6 +6408,10 @@ body.batch-mode .bottom-dock {
 
       rebuildCoupleRuntimeFromFiles(res.files);
       saveMyOutToStorage(state.coupleRuntime.myOut);
+
+      if (res.files && res.files['ai_chat.json']) {
+        mergeRemoteAiChat(res.files['ai_chat.json']);
+      }
 
       const pSnap = state.coupleRuntime.partner;
       if (pSnap && Array.isArray(pSnap.anniversaries)) {
@@ -7106,10 +7341,6 @@ body.batch-mode .bottom-dock {
       closeSheet();
       return true;
     }
-    if (state.ledgerBatchMode) {
-      exitLedgerBatchMode();
-      return true;
-    }
     if (state.ledgerSearchOpen) {
       state.ledgerSearchOpen = false;
       state.ledgerQuery = '';
@@ -7137,16 +7368,11 @@ body.batch-mode .bottom-dock {
   });
 
   /* ======================== 7. Tab 切换与导航栏 ======================== */
-  const TAB_TITLES = { ledger: '明细', stats: '统计', assets: '资产', tasks: '待办' };
-  const TAB_ORDER = ['ledger', 'stats', 'assets', 'tasks'];
+  const TAB_TITLES = { ledger: '明细', stats: '统计', assets: '资产', tasks: '待办', ai: 'AI 群聊' };
+  const TAB_ORDER = ['ledger', 'stats', 'assets', 'tasks', 'ai'];
 
   function switchTab(tab) {
     if (!TAB_ORDER.includes(tab)) return;
-    if (state.ledgerBatchMode && tab !== 'ledger') {
-      state.ledgerBatchMode = false;
-      state.ledgerSelectedIds.clear();
-      syncBatchActionBar();
-    }
     const prevTab = state.tab;
     state.tab = tab;
     haptic();
@@ -7171,6 +7397,9 @@ body.batch-mode .bottom-dock {
     updateFabVisibility();
     renderNavLeft();
     renderActiveTab();
+    if (tab === 'ai' && state.couple.enabled && getActiveVault()) {
+      couplePull(true);
+    }
   }
 
   function renderNavLeft() {
@@ -7202,6 +7431,9 @@ body.batch-mode .bottom-dock {
         renderNavLeft();
         renderAssets();
       };
+    } else if (state.tab === 'ai') {
+      slot.innerHTML = '<button class="nav-tint-btn" id="btnAiMemNav" aria-label="记忆本">' + svg('book') + '</button>';
+      document.getElementById('btnAiMemNav').onclick = () => { haptic(); openAiMemorySheet(); };
     } else {
       slot.innerHTML = '';
     }
@@ -7213,6 +7445,7 @@ body.batch-mode .bottom-dock {
     else if (state.tab === 'stats') renderStats();
     else if (state.tab === 'assets') renderAssets();
     else if (state.tab === 'tasks') renderTasks();
+    else if (state.tab === 'ai') renderAiChat();
   }
 
   document.getElementById('mainScroll').addEventListener('scroll', function () {
@@ -7377,7 +7610,6 @@ body.batch-mode .bottom-dock {
 
     pane.addEventListener('touchstart', e => {
       if (!e.touches || e.touches.length !== 1) return;
-      if (state.ledgerBatchMode) return;
       const scope = getCoupleScope();
       if (scope === 'partner') return;
       const fg = e.target && e.target.closest('.swipe-fg[data-rec-id]');
@@ -7502,20 +7734,6 @@ body.batch-mode .bottom-dock {
 
       const row = target.closest('[data-rec-id]');
       if (row) {
-        if (state.ledgerBatchMode) {
-          haptic();
-          const rid = row.dataset.recId;
-          if (state.ledgerSelectedIds.has(rid)) state.ledgerSelectedIds.delete(rid);
-          else state.ledgerSelectedIds.add(rid);
-          const chk = row.querySelector('.batch-check');
-          const checked = state.ledgerSelectedIds.has(rid);
-          if (chk) {
-            chk.classList.toggle('checked', checked);
-            chk.innerHTML = checked ? svg('check') : '';
-          }
-          syncBatchActionBar();
-          return;
-        }
         if (row.dataset.longPressed === '1') { row.dataset.longPressed = ''; return; }
         if (row.dataset.open === '1') { closeSwipeFg(row, false); return; }
         const scope = getCoupleScope();
@@ -7542,33 +7760,6 @@ body.batch-mode .bottom-dock {
           }
           renderLedger();
         }
-        return;
-      }
-
-      const batchToggle = target.closest('#btnLedgerBatchToggle');
-      if (batchToggle) {
-        haptic();
-        if (state.ledgerBatchMode) exitLedgerBatchMode();
-        else enterLedgerBatchMode();
-        return;
-      }
-
-      const batchDone = target.closest('#btnBatchDone');
-      if (batchDone) {
-        haptic();
-        exitLedgerBatchMode();
-        return;
-      }
-
-      const batchAll = target.closest('#btnBatchSelectAll');
-      if (batchAll) {
-        haptic();
-        const visibleIds = Array.from(pane.querySelectorAll('#ledgerDynamicArea [data-rec-id]')).map(el => el.dataset.recId).filter(Boolean);
-        const allSel = visibleIds.length > 0 && visibleIds.every(id => state.ledgerSelectedIds.has(id));
-        if (allSel) visibleIds.forEach(id => state.ledgerSelectedIds.delete(id));
-        else visibleIds.forEach(id => state.ledgerSelectedIds.add(id));
-        renderLedgerDynamic();
-        syncBatchActionBar();
         return;
       }
 
@@ -7621,164 +7812,6 @@ body.batch-mode .bottom-dock {
       }
     });
   }
-
-  function syncBatchActionBar() {
-    const bar = document.getElementById('batchActionBar');
-    const active = !!(state.ledgerBatchMode && state.tab === 'ledger' && getCoupleScope() !== 'partner');
-    document.body.classList.toggle('batch-mode', active);
-    if (bar) bar.classList.toggle('show', active);
-    const cnt = state.ledgerSelectedIds.size;
-    const cntEl = document.getElementById('batchCountLbl');
-    if (cntEl) cntEl.textContent = '已选 ' + cnt + ' 笔';
-    const bCat = document.getElementById('batchBtnCat');
-    const bPriv = document.getElementById('batchBtnPriv');
-    const bDel = document.getElementById('batchBtnDel');
-    if (bCat) bCat.disabled = cnt === 0;
-    if (bPriv) bPriv.disabled = cnt === 0;
-    if (bDel) bDel.disabled = cnt === 0;
-  }
-
-  function enterLedgerBatchMode(initialRecId) {
-    if (getCoupleScope() === 'partner') return;
-    if (openSwipeFg) closeSwipeFg(openSwipeFg, true);
-    state.ledgerBatchMode = true;
-    state.ledgerSelectedIds.clear();
-    if (initialRecId) state.ledgerSelectedIds.add(initialRecId);
-    renderLedger();
-    syncBatchActionBar();
-  }
-
-  function exitLedgerBatchMode() {
-    state.ledgerBatchMode = false;
-    state.ledgerSelectedIds.clear();
-    syncBatchActionBar();
-    renderLedger();
-  }
-
-  (function bindBatchBarActions() {
-    const bCat = document.getElementById('batchBtnCat');
-    const bPriv = document.getElementById('batchBtnPriv');
-    const bDel = document.getElementById('batchBtnDel');
-    if (bCat) {
-      bCat.onclick = () => {
-        const ids = Array.from(state.ledgerSelectedIds);
-        if (!ids.length) return;
-        haptic();
-        const pickedRecs = state.records.filter(r => ids.includes(r.id));
-        const hasExp = pickedRecs.some(r => r.type === 'expense');
-        const hasInc = pickedRecs.some(r => r.type === 'income');
-        let catType = hasExp ? 'expense' : 'income';
-
-        function renderCatSheet(body) {
-          const cats = getCats(catType);
-          const matchingCnt = pickedRecs.filter(r => r.type === catType).length;
-          body.innerHTML =
-            (hasExp && hasInc
-              ? '<div class="segmented" style="margin-bottom:12px">' +
-                  '<button class="seg-btn' + (catType === 'expense' ? ' active' : '') + '" data-bct="expense">改支出分类</button>' +
-                  '<button class="seg-btn' + (catType === 'income' ? ' active' : '') + '" data-bct="income">改收入分类</button>' +
-                '</div>'
-              : '') +
-            '<div style="font-size:12.5px;color:var(--label-2);margin-bottom:10px;padding:0 2px">将为已选中的 ' + matchingCnt + ' 笔' + (catType === 'income' ? '收入' : '支出') + '账单统一更换分类</div>' +
-            '<div class="cat-grid">' +
-              cats.map(c =>
-                '<button class="cat-cell" data-batch-cat="' + esc(c.k) + '">' +
-                  '<div class="cat-badge solid" style="width:32px;height:32px;border-radius:10px;background-color:' + c.color + '">' + catIcon(c.ico) + '</div>' +
-                  '<span class="cat-cell-name">' + esc(c.n) + '</span>' +
-                '</button>'
-              ).join('') +
-            '</div>';
-          body.querySelectorAll('[data-bct]').forEach(btn => {
-            btn.onclick = () => { catType = btn.dataset.bct; renderCatSheet(body); };
-          });
-          body.querySelectorAll('[data-batch-cat]').forEach(btn => {
-            btn.onclick = () => {
-              haptic();
-              const targetCat = btn.dataset.batchCat;
-              let changed = 0;
-              for (const r of state.records) {
-                if (ids.includes(r.id) && r.type === catType) {
-                  r.cat = targetCat;
-                  changed++;
-                }
-              }
-              persistAll();
-              closeSheet();
-              exitLedgerBatchMode();
-              const catInfo = findCat(catType, targetCat);
-              toast('已将 ' + changed + ' 笔账单改为「' + catInfo.n + '」');
-            };
-          });
-        }
-        openSheet('批量修改分类', '', '', body => renderCatSheet(body));
-      };
-    }
-    if (bPriv) {
-      bPriv.onclick = () => {
-        const ids = Array.from(state.ledgerSelectedIds);
-        if (!ids.length) return;
-        haptic();
-        openSheet('批量设置隐私', '',
-          '<div class="ios-card">' +
-            '<div class="ios-row plain ios-row-tap" id="batchSetPrivOn">' +
-              '<div class="row-main"><div class="row-title">设为仅自己可见</div><div class="row-sub">选中的 ' + ids.length + ' 笔账单将不会同步给对方</div></div>' +
-              svg('lock') +
-            '</div>' +
-            '<div class="ios-row plain ios-row-tap" id="batchSetPrivOff">' +
-              '<div class="row-main"><div class="row-title">设为双方共享</div><div class="row-sub">选中的 ' + ids.length + ' 笔账单恢复对对方可见</div></div>' +
-              svg('heart') +
-            '</div>' +
-          '</div>',
-          () => {
-            document.getElementById('batchSetPrivOn').onclick = () => {
-              haptic();
-              for (const r of state.records) {
-                if (ids.includes(r.id)) r.isPrivate = true;
-              }
-              persistAll();
-              closeSheet();
-              exitLedgerBatchMode();
-              toast('已将 ' + ids.length + ' 笔设为仅自己可见');
-            };
-            document.getElementById('batchSetPrivOff').onclick = () => {
-              haptic();
-              for (const r of state.records) {
-                if (ids.includes(r.id)) r.isPrivate = false;
-              }
-              persistAll();
-              closeSheet();
-              exitLedgerBatchMode();
-              toast('已将 ' + ids.length + ' 笔设为双方共享');
-            };
-          }
-        );
-      };
-    }
-    if (bDel) {
-      bDel.onclick = () => {
-        const ids = Array.from(state.ledgerSelectedIds);
-        if (!ids.length) return;
-        haptic();
-        const idSet = new Set(ids);
-        const removed = [];
-        state.records.forEach((r, idx) => {
-          if (idSet.has(r.id)) removed.push({ idx, rec: r });
-        });
-        if (!removed.length) return;
-        state.records = state.records.filter(r => !idSet.has(r.id));
-        persistAll();
-        exitLedgerBatchMode();
-        showUndoBar('已删除 ' + removed.length + ' 笔账目', () => {
-          for (const item of removed) {
-            state.records.splice(Math.min(item.idx, state.records.length), 0, item.rec);
-          }
-          persistAll();
-          renderActiveTab();
-          toast('已撤销删除 ' + removed.length + ' 笔账目');
-        });
-      };
-    }
-  })();
 
   function fmtCalAmt(cents) {
     const v = Math.round(Number(cents || 0)) / 100;
@@ -7864,12 +7897,12 @@ body.batch-mode .bottom-dock {
         '<span class="tnum">' + esc(selSummary.join('  ') || '¥0.00') + '</span>' +
       '</div>' +
       (selItems.length
-        ? '<div class="ios-card">' + selItems.map(r => renderRecordRow(r, isPartner || state.ledgerBatchMode, scope)).join('') + '</div>'
+        ? '<div class="ios-card">' + selItems.map(r => renderRecordRow(r, isPartner, scope)).join('') + '</div>'
         : '<div class="ios-card"><div class="empty-state" style="padding:26px 18px">' +
             svg(isSelPastZero ? 'leaf' : 'cal') +
             '<div class="empty-title">' + (isSelPastZero ? '这一天没有花钱' : '当天还没有账目') + '</div>' +
             '<div class="empty-sub">' + (isPartner ? 'TA 这一天暂无记录' : '保持理性消费，或随时补记一笔') + '</div>' +
-            (!isPartner && !state.ledgerBatchMode
+            (!isPartner
               ? '<button class="ios-btn secondary" id="btnCalQuickAdd" data-date="' + esc(selDate) + '" style="margin-top:12px;width:auto;padding:8px 18px;font-size:13.5px">补记一笔</button>'
               : '') +
           '</div></div>');
@@ -8023,7 +8056,7 @@ body.batch-mode .bottom-dock {
                 '<span class="tnum">' + esc(summary.join('  ')) + '</span>' +
               '</div>' +
               '<div class="ios-card">' +
-                g.items.map(r => renderRecordRow(r, isPartner || state.ledgerBatchMode, scope)).join('') +
+                g.items.map(r => renderRecordRow(r, isPartner, scope)).join('') +
               '</div>'
             );
           }).join('')
@@ -8089,18 +8122,7 @@ body.batch-mode .bottom-dock {
       return '<div class="ledger-plaque tnum">' + (isPartner ? esc(getPartnerNickname()) + ' ' : '') + '已记 ' + allRecs.length + ' 笔 · 跨越 ' + spanDays + ' 天 · 经手 ¥' + fmtYuanShort(totalFlow) + '</div>';
     })() : '';
 
-    const batchBannerHtml = (!isPartner && state.ledgerBatchMode)
-      ? '<div class="batch-banner">' +
-          '<span class="batch-banner-title tnum" id="batchCountLbl">已选 ' + state.ledgerSelectedIds.size + ' 笔</span>' +
-          '<div class="batch-banner-acts">' +
-            '<button class="sheet-act-btn" id="btnBatchSelectAll" style="font-size:13.5px;padding:0">全选</button>' +
-            '<button class="sheet-act-btn" id="btnBatchDone" style="font-size:13.5px;padding:0;font-weight:600">完成</button>' +
-          '</div>' +
-        '</div>'
-      : '';
-
-    dyn.innerHTML = batchBannerHtml + heroHtml + recurringDueHtml + listHtml + plaqueHtml;
-    syncBatchActionBar();
+    dyn.innerHTML = heroHtml + recurringDueHtml + listHtml + plaqueHtml;
 
     if (!isFiltering) {
       animateMoney(document.getElementById('ledHeroExp'), 'ledgerExp_' + scope, exp, '¥');
@@ -8128,12 +8150,6 @@ body.batch-mode .bottom-dock {
     const pane = document.getElementById('pane-ledger');
     ensureLedgerDelegation(pane);
     const scope = getCoupleScope();
-    if (scope === 'partner' && state.ledgerBatchMode) {
-      state.ledgerBatchMode = false;
-      state.ledgerSelectedIds.clear();
-      syncBatchActionBar();
-    }
-    const isPartner = scope === 'partner';
     const allRecs = getViewRecords(scope);
     const ym = state.ledgerMonth;
     const [y, m] = ym.split('-').map(Number);
@@ -8147,7 +8163,6 @@ body.batch-mode .bottom-dock {
       renderLedgerDynamic();
       return;
     }
-
 
     pane.innerHTML =
       '<div class="large-title-wrap">' +
@@ -8164,12 +8179,6 @@ body.batch-mode .bottom-dock {
           '<button class="seg-btn' + (state.ledgerViewMode !== 'calendar' ? ' active' : '') + '" data-led-view="list">列表</button>' +
           '<button class="seg-btn' + (state.ledgerViewMode === 'calendar' ? ' active' : '') + '" data-led-view="calendar">日历</button>' +
         '</div>' +
-        (!isPartner
-          ? '<button class="ledger-batch-btn' + (state.ledgerBatchMode ? ' active' : '') + '" id="btnLedgerBatchToggle">' +
-              svg('checkCircle') +
-              '<span>' + (state.ledgerBatchMode ? '退出整理' : '整理') + '</span>' +
-            '</button>'
-          : '') +
       '</div>' +
       (state.ledgerSearchOpen ? (
         '<div class="search-box">' +
@@ -8245,7 +8254,6 @@ body.batch-mode .bottom-dock {
       (canChatSelf ? '<button class="ctx-item" id="ctxChatBtn"><span>给这笔账单留言</span>' + svg('msg') + '</button>' : '') +
       '<button class="ctx-item" id="ctxCopyBtn"><span>再记一笔（复制）</span>' + svg('copy') + '</button>' +
       '<button class="ctx-item" id="ctxPrivBtn"><span>' + (rec.isPrivate ? '设为双方共享' : '设为仅自己可见') + '</span>' + svg('lock') + '</button>' +
-      '<button class="ctx-item" id="ctxBatchBtn"><span>多选整理</span>' + svg('checkCircle') + '</button>' +
       '<button class="ctx-item danger" id="ctxDelBtn"><span>删除账目</span>' + svg('trash') + '</button>';
 
     const chatBtn = document.getElementById('ctxChatBtn');
@@ -8277,11 +8285,6 @@ body.batch-mode .bottom-dock {
       closeRecordContextMenu();
       renderLedger();
       toast(rec.isPrivate ? '已设为仅自己可见' : '已设为双方共享');
-    };
-    document.getElementById('ctxBatchBtn').onclick = () => {
-      haptic();
-      closeRecordContextMenu();
-      enterLedgerBatchMode(rec.id);
     };
     document.getElementById('ctxDelBtn').onclick = () => {
       haptic();
@@ -8360,14 +8363,8 @@ body.batch-mode .bottom-dock {
       ? '<span class="priv-lock-ico" title="仅自己可见">' + svg('lock') + '</span>'
       : '';
     const amtPrefix = r.type === 'income' ? '+' : (r.type === 'expense' ? '-' : '');
-    const isBatchRow = !!(state.ledgerBatchMode && scope === 'self' && state.tab === 'ledger');
-    const isChecked = isBatchRow && state.ledgerSelectedIds.has(r.id);
-    const batchChkHtml = isBatchRow
-      ? '<span class="batch-check' + (isChecked ? ' checked' : '') + '">' + (isChecked ? svg('check') : '') + '</span>'
-      : '';
     const inner =
       '<div class="ios-row ios-row-tap' + (noSwipe ? '' : ' swipe-fg') + '" data-rec-id="' + esc(r.id) + '">' +
-        batchChkHtml +
         '<div class="cat-badge solid" style="background-color:' + cat.color + '">' + catIcon(cat.ico) + '</div>' +
         '<div class="row-main">' +
           '<div class="row-title">' + esc(title) + lockHtml + '</div>' +
@@ -9428,7 +9425,6 @@ body.batch-mode .bottom-dock {
         '</div>' +
       '</div>';
 
-
     pane.innerHTML =
       '<div class="large-title-wrap">' +
         '<h1 class="large-title">统计</h1>' +
@@ -10018,7 +10014,6 @@ body.batch-mode .bottom-dock {
       .slice()
       .reverse()
       .filter(m => m.hasRecords || m.ym === curYm);
-
 
     pane.innerHTML =
       '<div class="large-title-wrap">' +
@@ -10713,7 +10708,6 @@ body.batch-mode .bottom-dock {
 
     const ptDraft = state._partnerTaskDraft || (state._partnerTaskDraft = { due: '', time: '' });
 
-
     pane.innerHTML =
       '<div class="large-title-wrap">' +
         '<h1 class="large-title">待办</h1>' +
@@ -11376,6 +11370,1023 @@ body.batch-mode .bottom-dock {
     });
   }
 
+
+  /* ======================== 13. Tab 5: AI 三人群聊 & 三层记忆 ======================== */
+  function loadAiState() {
+    const cfg = readJson(KEYS.AI_CFG, null);
+    if (cfg && typeof cfg === 'object') {
+      state.aiCfg = {
+        apiKey: String(cfg.apiKey || '').trim(),
+        endpoint: String(cfg.endpoint || DEFAULT_AI_ENDPOINT).trim() || DEFAULT_AI_ENDPOINT,
+        model: String(cfg.model || DEFAULT_AI_MODEL).trim() || DEFAULT_AI_MODEL,
+        shareKeyInCouple: !!cfg.shareKeyInCouple,
+        thinkingEnabled: !!cfg.thinkingEnabled
+      };
+    }
+    const chat = readJson(KEYS.AI_CHAT, null);
+    if (chat && typeof chat === 'object') {
+      state.aiChat = {
+        messages: Array.isArray(chat.messages) ? chat.messages.slice(-120) : [],
+        memories: Array.isArray(chat.memories) ? chat.memories.slice(-60) : [],
+        clearedBefore: Number(chat.clearedBefore || 0),
+        updatedAt: Number(chat.updatedAt || 0)
+      };
+    }
+  }
+
+  function saveAiCfg() {
+    try {
+      localStorage.setItem(KEYS.AI_CFG, JSON.stringify(state.aiCfg));
+    } catch (e) { }
+  }
+
+  function saveAiChatLocal() {
+    state.aiChat.updatedAt = Date.now();
+    try {
+      localStorage.setItem(KEYS.AI_CHAT, JSON.stringify(state.aiChat));
+    } catch (e) { }
+  }
+
+  function bytesToHex(bytes) {
+    let out = '';
+    for (let i = 0; i < bytes.length; i++) {
+      out += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+    }
+    return out;
+  }
+
+  function encryptSecretWithPass(plainText, pass) {
+    const p = String(pass || '').trim();
+    const t = String(plainText || '').trim();
+    if (!p || !t) return null;
+    const salt = sha256Hex('ai_key_salt:' + Date.now() + ':' + Math.random()).slice(0, 32);
+    const dk = deriveVaultKey(salt, p);
+    const bin = unescape(encodeURIComponent(t));
+    const cipherBytes = new Uint8Array(bin.length);
+    let blockIdx = 0, offset = 0;
+    while (offset < bin.length) {
+      const ks = hexToBytes(sha256Hex(dk + ':' + blockIdx));
+      for (let i = 0; i < ks.length && offset < bin.length; i++, offset++) {
+        cipherBytes[offset] = bin.charCodeAt(offset) ^ ks[i];
+      }
+      blockIdx++;
+    }
+    const cHex = bytesToHex(cipherBytes);
+    const mac = sha256Hex(dk + ':mac:' + cHex).slice(0, 16);
+    return { s: salt, c: cHex, m: mac };
+  }
+
+  function decryptSecretWithPass(box, pass) {
+    try {
+      const p = String(pass || '').trim();
+      if (!p || !box || !box.s || !box.c || !box.m) return '';
+      const dk = deriveVaultKey(box.s, p);
+      const expectMac = sha256Hex(dk + ':mac:' + box.c).slice(0, 16);
+      if (expectMac !== box.m) return '';
+      const cipherBytes = hexToBytes(box.c);
+      const plainBytes = new Uint8Array(cipherBytes.length);
+      let blockIdx = 0, offset = 0;
+      while (offset < cipherBytes.length) {
+        const ks = hexToBytes(sha256Hex(dk + ':' + blockIdx));
+        for (let i = 0; i < ks.length && offset < cipherBytes.length; i++, offset++) {
+          plainBytes[offset] = cipherBytes[offset] ^ ks[i];
+        }
+        blockIdx++;
+      }
+      let bin = '';
+      for (let i = 0; i < plainBytes.length; i++) bin += String.fromCharCode(plainBytes[i]);
+      return decodeURIComponent(escape(bin));
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function buildAiChatSyncPayload() {
+    const payload = {
+      version: 1,
+      clearedBefore: Number(state.aiChat.clearedBefore || 0),
+      messages: (state.aiChat.messages || []).slice(-120),
+      memories: (state.aiChat.memories || []).slice(-60),
+      updatedAt: Date.now()
+    };
+    if (state.aiCfg.shareKeyInCouple && state.aiCfg.apiKey && state.couple.passphrase) {
+      const enc = encryptSecretWithPass(state.aiCfg.apiKey, state.couple.passphrase);
+      if (enc) {
+        payload.sharedKey = {
+          enc,
+          endpoint: state.aiCfg.endpoint || DEFAULT_AI_ENDPOINT,
+          model: state.aiCfg.model || DEFAULT_AI_MODEL,
+          updatedAt: Date.now()
+        };
+      }
+    }
+    return payload;
+  }
+
+  function mergeRemoteAiChat(rawRemote) {
+    if (!rawRemote || typeof rawRemote !== 'object') return false;
+    const rem = rawRemote;
+    const clearedBefore = Math.max(Number(state.aiChat.clearedBefore || 0), Number(rem.clearedBefore || 0));
+
+    // 合并消息（按 id 去重，保留已撤销状态）
+    const msgMap = new Map();
+    const putMsg = m => {
+      if (!m || !m.id) return;
+      if (Number(m.ts || 0) < clearedBefore) return;
+      const prev = msgMap.get(m.id);
+      if (!prev || Number(m.updatedAt || m.ts || 0) >= Number(prev.updatedAt || prev.ts || 0)) {
+        msgMap.set(m.id, m);
+      }
+    };
+    (state.aiChat.messages || []).forEach(putMsg);
+    (Array.isArray(rem.messages) ? rem.messages : []).forEach(putMsg);
+    const mergedMsgs = Array.from(msgMap.values())
+      .sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0))
+      .slice(-120);
+
+    // 合并长期记忆（按 id 去重，支持删除墓碑，有效上限 40 条）
+    const memMap = new Map();
+    const putMem = m => {
+      if (!m || !m.id) return;
+      const prev = memMap.get(m.id);
+      if (!prev || Number(m.updatedAt || m.ts || 0) >= Number(prev.updatedAt || prev.ts || 0)) {
+        memMap.set(m.id, m);
+      }
+    };
+    (state.aiChat.memories || []).forEach(putMem);
+    (Array.isArray(rem.memories) ? rem.memories : []).forEach(putMem);
+    const allMems = Array.from(memMap.values()).sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+    const activeMems = allMems.filter(m => !m.deleted).slice(0, 40);
+    const deletedMems = allMems.filter(m => m.deleted).slice(0, 20);
+    const mergedMems = activeMems.concat(deletedMems);
+
+    state.aiChat.clearedBefore = clearedBefore;
+    state.aiChat.messages = mergedMsgs;
+    state.aiChat.memories = mergedMems;
+    saveAiChatLocal();
+
+    // 若远端共享了加密密钥且本地未配密钥或开启了共享，自动解密同步
+    if (rem.sharedKey && rem.sharedKey.enc && state.couple.passphrase) {
+      if (!state.aiCfg.apiKey || state.aiCfg.shareKeyInCouple) {
+        const plainKey = decryptSecretWithPass(rem.sharedKey.enc, state.couple.passphrase);
+        if (plainKey) {
+          state.aiCfg.apiKey = plainKey;
+          if (rem.sharedKey.endpoint) state.aiCfg.endpoint = rem.sharedKey.endpoint;
+          if (rem.sharedKey.model) state.aiCfg.model = rem.sharedKey.model;
+          state.aiCfg.shareKeyInCouple = true;
+          saveAiCfg();
+        }
+      }
+    }
+    return true;
+  }
+
+  async function syncAiChatPush() {
+    const vault = getActiveVault();
+    if (!state.couple.enabled || !vault) return;
+    try {
+      await patchGistDual(vault, { 'ai_chat.json': buildAiChatSyncPayload() });
+    } catch (e) { }
+  }
+
+  function getActiveAiMemories() {
+    return (state.aiChat.memories || [])
+      .filter(m => m && !m.deleted && m.text)
+      .sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0))
+      .slice(0, 40);
+  }
+
+  function addAiMemoryItem(text, authorName) {
+    const clean = String(text || '').trim();
+    if (!clean) return null;
+    const active = getActiveAiMemories();
+    if (active.some(m => m.text === clean)) return null;
+    const item = {
+      id: uid('mem'),
+      text: clean.slice(0, 80),
+      author: authorName || getMyNickname(),
+      ts: Date.now(),
+      updatedAt: Date.now(),
+      deleted: false
+    };
+    state.aiChat.memories.unshift(item);
+    // 裁剪有效记忆上限 40 条
+    const keptActive = state.aiChat.memories.filter(m => !m.deleted).slice(0, 40);
+    const keptDel = state.aiChat.memories.filter(m => m.deleted).slice(0, 20);
+    state.aiChat.memories = keptActive.concat(keptDel);
+    saveAiChatLocal();
+    return item;
+  }
+
+  function deleteAiMemoryItem(id) {
+    const hit = (state.aiChat.memories || []).find(m => m.id === id);
+    if (!hit) return;
+    hit.deleted = true;
+    hit.updatedAt = Date.now();
+    saveAiChatLocal();
+    syncAiChatPush();
+  }
+
+  function resolveAiCategory(type, rawCat) {
+    const cats = getCats(type);
+    const q = String(rawCat || '').trim().toLowerCase();
+    if (!q) return cats[0] ? cats[0].k : (type === 'income' ? 'other_i' : 'other_e');
+    const byKey = cats.find(c => c.k.toLowerCase() === q);
+    if (byKey) return byKey.k;
+    const byName = cats.find(c => c.n.toLowerCase() === q || c.n.includes(rawCat) || String(rawCat).includes(c.n));
+    if (byName) return byName.k;
+    return type === 'income' ? 'other_i' : 'other_e';
+  }
+
+  function buildAiLiveContext() {
+    const today = todayStr();
+    const curYm = today.slice(0, 7);
+    const myName = getMyNickname();
+    const partnerName = getPartnerNickname();
+    const pObj = state.coupleRuntime.partner;
+
+    // 严格隐私过滤：三人群共享场景绝不传任何 isPrivate / privateOnly 账单！
+    const myPublicRecs = (state.records || []).filter(r => r && !r.isPrivate && !r.privateOnly && r.type !== 'transfer');
+    const herPublicRecs = state.couple.enabled
+      ? getViewRecords('partner').filter(r => r && !r.isPrivate && !r.privateOnly && r.type !== 'transfer')
+      : [];
+
+    function summarizeMonth(recs, scope) {
+      let exp = 0, inc = 0;
+      const byCat = new Map();
+      for (const r of recs) {
+        if (monthOf(r.date) !== curYm) continue;
+        if (r.type === 'expense') {
+          exp += r.cents;
+          const cn = findViewCat(scope, 'expense', r.cat).n;
+          byCat.set(cn, (byCat.get(cn) || 0) + r.cents);
+        } else if (r.type === 'income') {
+          inc += r.cents;
+        }
+      }
+      const topCats = Array.from(byCat.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([n, c]) => n + '¥' + fmtCents(c))
+        .join('、');
+      return { exp, inc, topCats };
+    }
+
+    const mySum = summarizeMonth(myPublicRecs, 'self');
+    const herSum = summarizeMonth(herPublicRecs, 'partner');
+    const myBudget = state.prefs.monthlyBudgetCents || 0;
+    const herBudget = Number((pObj && pObj.monthBudget) || 0);
+
+    // 最近 30 笔共享账单
+    const mergedRecent = myPublicRecs.map(r => ({
+      who: myName,
+      date: r.date,
+      type: r.type,
+      cat: findViewCat('self', r.type, r.cat).n,
+      cents: r.cents,
+      note: r.note || '',
+      ts: r.ts || 0
+    })).concat(herPublicRecs.map(r => ({
+      who: partnerName,
+      date: r.date,
+      type: r.type,
+      cat: findViewCat('partner', r.type, r.cat).n,
+      cents: r.cents,
+      note: r.note || '',
+      ts: r.ts || 0
+    }))).sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : b.ts - a.ts)).slice(0, 30);
+
+    const recentLines = mergedRecent.length
+      ? mergedRecent.map(r => `${r.date} ${r.who} ${r.type === 'income' ? '+' : '-'}¥${fmtCents(r.cents)} [${r.cat}]${r.note ? ' ' + r.note : ''}`).join('\n')
+      : '暂无共享账单';
+
+    // 未完成待办
+    const myOpenTasks = (state.tasks || []).filter(t => t && !t.done && !t.parentId).slice(0, 10)
+      .map(t => `${myName}: ${t.title}${t.due ? ' (' + t.due + (t.time ? ' ' + t.time : '') + ')' : ''}`);
+    const herOpenTasks = (pObj && Array.isArray(pObj.tasks))
+      ? pObj.tasks.filter(t => t && !t.done && !t.parentId).slice(0, 5)
+          .map(t => `${partnerName}: ${t.title}${t.due ? ' (' + t.due + ')' : ''}`)
+      : [];
+    const taskLines = myOpenTasks.concat(herOpenTasks).join('\n') || '暂无未完成待办';
+
+    // 最近纪念日
+    const annivLines = (state.anniversaries || []).filter(a => a && !a.deleted).slice(0, 5)
+      .map(a => `${a.title}: ${a.date}${a.mode === 'annual' ? ' (每年)' : ''}`).join('；') || '无';
+
+    const expCatList = getCats('expense').map(c => c.k + '=' + c.n).join(', ');
+    const incCatList = getCats('income').map(c => c.k + '=' + c.n).join(', ');
+
+    const lines = [
+      `今日日期：${fmtDateCN(today)} (${today})`,
+      `当前发消息成员：${myName}；另一位群成员：${partnerName}（双人空间${state.couple.enabled ? '已连接' : '未开启'}）`,
+      `【本月共享财务汇总 (${curYm})】`,
+      `- ${myName}：支出 ¥${fmtCents(mySum.exp)}，收入 ¥${fmtCents(mySum.inc)}${myBudget > 0 ? '，月预算 ¥' + fmtCents(myBudget) : ''}${mySum.topCats ? '，主力分类：' + mySum.topCats : ''}`,
+      state.couple.enabled
+        ? `- ${partnerName}：支出 ¥${fmtCents(herSum.exp)}，收入 ¥${fmtCents(herSum.inc)}${herBudget > 0 ? '，月预算 ¥' + fmtCents(herBudget) : ''}${herSum.topCats ? '，主力分类：' + herSum.topCats : ''}`
+        : '',
+      `【最近30笔共享账单】\n${recentLines}`,
+      `【未完成待办】\n${taskLines}`,
+      `【双人纪念日】${annivLines}`,
+      `【可用分类 key】支出：${expCatList}；收入：${incCatList}`
+    ].filter(Boolean);
+
+    return lines.join('\n');
+  }
+
+  function buildAiSystemPrompt() {
+    const memories = getActiveAiMemories();
+    const memBlock = memories.length
+      ? memories.map((m, i) => `${i + 1}. ${m.text}`).join('\n')
+      : '（暂无长期记忆）';
+    const liveData = buildAiLiveContext();
+
+    return [
+      '你是「轻记」App 里陪伴「' + getMyNickname() + '」和「' + getPartnerNickname() + '」两位主人的专属 AI 管家，在三人群聊里和他们互动。',
+      '【人设风格】贴心、幽默、大白话，数据精准不废话，偶尔温柔调侃奶茶、外卖或冲动消费；绝对不要使用任何 emoji 图标。',
+      '【隐私原则】你看到的均为双方共享数据，严禁编造不存在的账单。',
+      '【结构化执行协议】',
+      '当用户的话包含以下意图时，请先用自然大白话回复，然后在回复的最末尾附上一段精确的 <ledger_actions>JSON</ledger_actions> 指令块（App 会自动执行并隐藏该标签，绝不要在正文里解释 JSON 格式）：',
+      '1. 记账（支持一句话拆多笔）：{"records":[{"type":"expense"|"income","cat":"分类key","yuan":数字金额,"note":"简短备注","date":"YYYY-MM-DD"}]}',
+      '2. 记待办或给对方派提醒：{"tasks":[{"title":"待办内容","due":"YYYY-MM-DD或空","time":"HH:MM或空","forPartner":true|false}]}（若提到提醒「' + getPartnerNickname() + '」或对方则 forPartner 为 true，否则为 false）',
+      '3. 提炼长期记忆（仅在聊到值得长期记住的习惯/偏好/重要约定时写入 1 条精炼短句，闲聊不要写）：{"memories":["简短记忆内容"]}',
+      '如果没有任何落库/记忆动作，则不要输出 <ledger_actions> 标签，直接自然回复即可。',
+      '',
+      '【长期记忆小本本】',
+      memBlock,
+      '',
+      '【实时活数据快照】',
+      liveData
+    ].join('\n');
+  }
+
+  function parseAiReplyAndActions(rawContent) {
+    let text = String(rawContent || '').trim();
+    let actions = { records: [], tasks: [], memories: [] };
+
+    function tryApplyJson(jsonStr) {
+      try {
+        const obj = JSON.parse(jsonStr);
+        if (!obj || typeof obj !== 'object') return false;
+        if (Array.isArray(obj.records)) actions.records = obj.records;
+        if (Array.isArray(obj.tasks)) actions.tasks = obj.tasks;
+        if (Array.isArray(obj.memories)) actions.memories = obj.memories;
+        if (typeof obj.reply === 'string' && !text) text = obj.reply;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // 1. 优先匹配 <ledger_actions>...</ledger_actions>
+    const tagRe = /<ledger_actions>\s*([\s\S]*?)\s*<\/ledger_actions>/i;
+    const tagMatch = text.match(tagRe);
+    if (tagMatch) {
+      tryApplyJson(tagMatch[1]);
+      text = text.replace(tagRe, '').trim();
+    } else {
+      // 2. 容错匹配末尾 ```json ... ``` 代码块
+      const fenceRe = /```(?:json)?\s*(\{[\s\S]*?\})\s*```\s*$/i;
+      const fenceMatch = text.match(fenceRe);
+      if (fenceMatch && tryApplyJson(fenceMatch[1])) {
+        text = text.replace(fenceRe, '').trim();
+      } else if (text.startsWith('{') && text.endsWith('}')) {
+        // 3. 容错纯 JSON 返回
+        try {
+          const obj = JSON.parse(text);
+          if (obj && typeof obj === 'object' && (obj.records || obj.tasks || obj.memories || obj.reply)) {
+            if (Array.isArray(obj.records)) actions.records = obj.records;
+            if (Array.isArray(obj.tasks)) actions.tasks = obj.tasks;
+            if (Array.isArray(obj.memories)) actions.memories = obj.memories;
+            text = String(obj.reply || '已帮你安排妥当啦。').trim();
+          }
+        } catch (e) { }
+      }
+    }
+
+    if (!text) {
+      if (actions.records.length || actions.tasks.length) text = '已帮你处理好了，明细卡片在下面，有需要随时可以一键撤销。';
+      else text = '收到啦。';
+    }
+    return { text, actions };
+  }
+
+  async function dispatchPartnerTaskFromAi(title, due, time) {
+    const cleanTitle = String(title || '').trim();
+    if (!cleanTitle) return { ok: false, error: '内容为空' };
+    if (!state.couple.enabled || !getActiveVault()) {
+      return { ok: false, error: '未开启双人空间' };
+    }
+    const out = normOutBox(state.coupleRuntime.myOut);
+    const prevTasks = out.tasksForPartner.slice();
+    const ptItem = {
+      id: uid('pt'),
+      from_member_id: getMyRole(),
+      from_name: getMyNickname(),
+      to_member_id: getOtherRole(getMyRole()),
+      title: cleanTitle,
+      due_date: /^\d{4}-\d{2}-\d{2}$/.test(String(due || '')) ? String(due) : '',
+      due_time: /^\d{2}:\d{2}$/.test(String(time || '')) ? String(time) : '',
+      note: '',
+      created_at: Date.now()
+    };
+    out.tasksForPartner.unshift(ptItem);
+    state.coupleRuntime.myOut = out;
+    const res = await saveMyOutBox();
+    if (res && res.ok) {
+      return { ok: true, id: ptItem.id, item: ptItem };
+    }
+    const rollback = normOutBox(state.coupleRuntime.myOut);
+    rollback.tasksForPartner = prevTasks;
+    state.coupleRuntime.myOut = rollback;
+    saveMyOutToStorage(rollback);
+    rebuildCoupleRuntimeFromCurrent();
+    return { ok: false, error: (res && res.error) || '网络异常' };
+  }
+
+  async function applyAiActions(actions) {
+    const cards = [];
+    const addedMemories = [];
+    let touchedLedgerOrTask = false;
+    const today = todayStr();
+
+    // 1. 多笔记账落库
+    for (const rawR of (actions.records || [])) {
+      if (!rawR || typeof rawR !== 'object') continue;
+      const yuan = Number(rawR.yuan !== undefined ? rawR.yuan : rawR.amount);
+      const cents = Math.round(yuan * 100);
+      if (!isFinite(cents) || cents <= 0) continue;
+      const type = rawR.type === 'income' ? 'income' : 'expense';
+      const catKey = resolveAiCategory(type, rawR.cat || rawR.category);
+      const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(String(rawR.date || '')) ? String(rawR.date) : today;
+      const note = String(rawR.note || '').trim().slice(0, 30);
+      const rec = {
+        id: uid('r'),
+        type,
+        cat: catKey,
+        cents,
+        note,
+        date: dateStr,
+        ts: Date.now(),
+        account: 'total',
+        isPrivate: false
+      };
+      state.records.push(rec);
+      state.lastAddedRecId = rec.id;
+      touchedLedgerOrTask = true;
+      const catInfo = findCat(type, catKey);
+      cards.push({
+        id: uid('ac'),
+        kind: 'record',
+        targetId: rec.id,
+        ownerRole: getMyRole(),
+        type,
+        catKey,
+        catName: catInfo.n,
+        catColor: catInfo.color,
+        catIco: catInfo.ico,
+        cents,
+        note,
+        date: dateStr,
+        undone: false
+      });
+    }
+
+    // 2. 自动记待办 & 派 TA 提醒
+    for (const rawT of (actions.tasks || [])) {
+      if (!rawT || typeof rawT !== 'object') continue;
+      const title = String(rawT.title || '').trim();
+      if (!title) continue;
+      const due = /^\d{4}-\d{2}-\d{2}$/.test(String(rawT.due || '')) ? String(rawT.due) : '';
+      const time = /^\d{2}:\d{2}$/.test(String(rawT.time || '')) ? String(rawT.time) : '';
+      const forPartner = !!rawT.forPartner;
+
+      if (forPartner && state.couple.enabled && getActiveVault()) {
+        const res = await dispatchPartnerTaskFromAi(title, due, time);
+        if (res.ok) {
+          cards.push({
+            id: uid('ac'),
+            kind: 'partner_task',
+            targetId: res.id,
+            ownerRole: getMyRole(),
+            title,
+            due,
+            time,
+            partnerName: getPartnerNickname(),
+            undone: false
+          });
+        }
+      } else {
+        const t = normTask({
+          id: uid('t'),
+          listId: 'inbox',
+          title,
+          due,
+          time
+        });
+        state.tasks.push(t);
+        touchedLedgerOrTask = true;
+        cards.push({
+          id: uid('ac'),
+          kind: 'task',
+          targetId: t.id,
+          ownerRole: getMyRole(),
+          title,
+          due,
+          time,
+          undone: false
+        });
+      }
+    }
+
+    if (touchedLedgerOrTask) {
+      persistAll();
+    }
+
+    // 3. 长期记忆提炼写入
+    for (const rawM of (actions.memories || [])) {
+      const mText = typeof rawM === 'string' ? rawM : (rawM && rawM.text);
+      const added = addAiMemoryItem(mText, getMyNickname());
+      if (added) addedMemories.push(added.text);
+    }
+
+    return { cards, addedMemories };
+  }
+
+  async function undoAiActionCard(msgId, cardId) {
+    const msg = (state.aiChat.messages || []).find(m => m.id === msgId);
+    if (!msg || !Array.isArray(msg.cards)) return;
+    const card = msg.cards.find(c => c.id === cardId);
+    if (!card || card.undone) return;
+    if (card.ownerRole && card.ownerRole !== getMyRole()) {
+      toast('仅操作本人可撤销');
+      return;
+    }
+
+    haptic();
+    if (card.kind === 'record') {
+      const idx = state.records.findIndex(r => r.id === card.targetId);
+      if (idx >= 0) {
+        state.records.splice(idx, 1);
+        persistAll();
+      }
+      card.undone = true;
+      msg.updatedAt = Date.now();
+      saveAiChatLocal();
+      renderAiChat();
+      syncAiChatPush();
+      toast('已撤销该笔记账');
+    } else if (card.kind === 'task') {
+      state.tasks = state.tasks.filter(t => t.id !== card.targetId && t.parentId !== card.targetId);
+      persistAll();
+      card.undone = true;
+      msg.updatedAt = Date.now();
+      saveAiChatLocal();
+      renderAiChat();
+      syncAiChatPush();
+      toast('已撤销该条待办');
+    } else if (card.kind === 'partner_task') {
+      const out = normOutBox(state.coupleRuntime.myOut);
+      out.tasksForPartner = out.tasksForPartner.filter(t => t.id !== card.targetId);
+      state.coupleRuntime.myOut = out;
+      await saveMyOutBox();
+      card.undone = true;
+      msg.updatedAt = Date.now();
+      saveAiChatLocal();
+      renderAiChat();
+      syncAiChatPush();
+      toast('已撤回发送给对方的提醒');
+    }
+  }
+
+  async function sendAiChatMessage(overrideText) {
+    if (state.aiSending) return;
+    const inp = document.getElementById('aiChatInp');
+    const text = String(overrideText !== undefined ? overrideText : (inp ? inp.value : '')).trim();
+    if (!text) return;
+    if (!state.aiCfg.apiKey) {
+      toast('请先在设置中配置阿里云百炼 API Key');
+      openAiSettings();
+      return;
+    }
+
+    haptic();
+    if (inp && overrideText === undefined) inp.value = '';
+
+    const userMsg = {
+      id: uid('am'),
+      role: 'user',
+      senderRole: getMyRole(),
+      senderName: getMyNickname(),
+      text,
+      ts: Date.now(),
+      updatedAt: Date.now()
+    };
+    state.aiChat.messages.push(userMsg);
+    if (state.aiChat.messages.length > 120) state.aiChat.messages = state.aiChat.messages.slice(-120);
+    saveAiChatLocal();
+    state.aiSending = true;
+    renderAiChat(true);
+    syncAiChatPush();
+
+    try {
+      // 组装最近 18 条短期上下文
+      const historySlice = state.aiChat.messages.slice(-18);
+      const apiMessages = [{ role: 'system', content: buildAiSystemPrompt() }];
+      for (const m of historySlice) {
+        if (m.role === 'assistant') {
+          apiMessages.push({ role: 'assistant', content: m.text });
+        } else {
+          const d = new Date(m.ts || Date.now());
+          const hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+          apiMessages.push({ role: 'user', content: `[${hm}] ${m.senderName || '成员'}：${m.text}` });
+        }
+      }
+
+      const endpoint = state.aiCfg.endpoint || DEFAULT_AI_ENDPOINT;
+      const model = state.aiCfg.model || DEFAULT_AI_MODEL;
+      const reqBody = {
+        model,
+        messages: apiMessages,
+        temperature: 0.7,
+        enable_thinking: !!state.aiCfg.thinkingEnabled
+      };
+
+      const resp = await fetchWithTimeout(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + state.aiCfg.apiKey
+        },
+        body: JSON.stringify(reqBody)
+      }, state.aiCfg.thinkingEnabled ? 60000 : 25000);
+
+      if (!resp.ok) {
+        const errDetail = (resp.data && resp.data.error && resp.data.error.message) || resp.error || ('HTTP ' + resp.status);
+        throw new Error(errDetail);
+      }
+      const choices = resp.data && resp.data.choices;
+      const rawReply = (choices && choices[0] && choices[0].message && choices[0].message.content) || '';
+      const parsed = parseAiReplyAndActions(rawReply);
+      const { cards, addedMemories } = await applyAiActions(parsed.actions);
+
+      const botMsg = {
+        id: uid('am'),
+        role: 'assistant',
+        senderRole: 'ai',
+        senderName: 'AI 管家',
+        text: parsed.text,
+        cards,
+        memoriesAdded: addedMemories,
+        thinking: !!state.aiCfg.thinkingEnabled,
+        ts: Date.now(),
+        updatedAt: Date.now()
+      };
+      state.aiChat.messages.push(botMsg);
+      if (state.aiChat.messages.length > 120) state.aiChat.messages = state.aiChat.messages.slice(-120);
+      saveAiChatLocal();
+      syncAiChatPush();
+    } catch (e) {
+      const errMsg = (e && e.message) ? String(e.message) : '请求失败，请检查网络与 API Key';
+      state.aiChat.messages.push({
+        id: uid('am'),
+        role: 'assistant',
+        senderRole: 'ai',
+        senderName: 'AI 管家',
+        text: '刚刚信号开了个小差：' + errMsg,
+        cards: [],
+        memoriesAdded: [],
+        ts: Date.now(),
+        updatedAt: Date.now()
+      });
+      saveAiChatLocal();
+      toast('AI 回复失败');
+    } finally {
+      state.aiSending = false;
+      renderAiChat(true);
+    }
+  }
+
+  function openAiMemorySheet() {
+    function renderSheetBody(body) {
+      const mems = getActiveAiMemories();
+      body.innerHTML =
+        '<div style="font-size:12.5px;color:var(--label-2);margin-bottom:10px;padding:0 2px">长期记忆会随双人空间同步（上限 40 条），让 AI 越聊越懂你们的习惯与约定。</div>' +
+        '<div class="form-card" style="margin-bottom:12px">' +
+          '<div class="form-row">' +
+            '<input class="form-input" style="text-align:left" id="aiNewMemInp" placeholder="手动添加一条记忆，如：对方不吃香菜...">' +
+            '<button class="ios-chip active" id="aiAddMemBtn" style="flex-shrink:0">记住</button>' +
+          '</div>' +
+        '</div>' +
+        (mems.length
+          ? '<div class="ios-card">' +
+              mems.map(m =>
+                '<div class="ios-row plain">' +
+                  '<div class="row-main">' +
+                    '<div class="row-title" style="font-size:14px;white-space:normal;line-height:1.4">' + esc(m.text) + '</div>' +
+                    '<div class="row-sub tnum">' + esc(m.author || '') + ' · ' + new Date(m.ts || Date.now()).toLocaleDateString() + '</div>' +
+                  '</div>' +
+                  '<button class="ios-chip" data-del-mem="' + esc(m.id) + '" style="color:var(--red)">删除</button>' +
+                '</div>'
+              ).join('') +
+            '</div>'
+          : '<div class="ios-card"><div class="empty-state" style="padding:28px 16px">' +
+              svg('book') +
+              '<div class="empty-title">记忆本还是空的</div>' +
+              '<div class="empty-sub">在群里聊到习惯或约定时 AI 会自动记下，也可在上方手动添加</div>' +
+            '</div></div>');
+
+      const addFn = () => {
+        const inp = document.getElementById('aiNewMemInp');
+        const v = inp ? inp.value.trim() : '';
+        if (!v) return;
+        haptic();
+        addAiMemoryItem(v, getMyNickname());
+        syncAiChatPush();
+        renderSheetBody(body);
+        toast('已写入长期记忆');
+      };
+      document.getElementById('aiAddMemBtn').onclick = addFn;
+      document.getElementById('aiNewMemInp').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); addFn(); }
+      });
+      body.querySelectorAll('[data-del-mem]').forEach(btn => {
+        btn.onclick = () => {
+          haptic();
+          deleteAiMemoryItem(btn.dataset.delMem);
+          renderSheetBody(body);
+          toast('已删除记忆');
+        };
+      });
+    }
+    openSheet('长期记忆本 (' + getActiveAiMemories().length + '/40)', '', '', body => renderSheetBody(body));
+  }
+
+  function openAiSettings() {
+    const cfg = state.aiCfg;
+    openSheet('AI 助手设置', '<button class="sheet-act-btn" id="btnSaveAiCfg">保存</button>',
+      '<div class="group-header"><span>阿里云百炼 / OpenAI 兼容接口</span></div>' +
+      '<div class="form-card">' +
+        '<div class="form-row"><span class="form-lbl">API Key</span><input class="form-input" type="password" id="aiCfgKey" placeholder="sk-..." value="' + esc(cfg.apiKey) + '"></div>' +
+        '<div class="form-row"><span class="form-lbl">模型名称</span><input class="form-input" type="text" id="aiCfgModel" placeholder="deepseek-v4.1-flash" value="' + esc(cfg.model || DEFAULT_AI_MODEL) + '"></div>' +
+        '<div class="form-row"><span class="form-lbl">接口地址</span><input class="form-input" type="text" id="aiCfgEndpoint" placeholder="https://dashscope.aliyuncs.com/..." value="' + esc(cfg.endpoint || DEFAULT_AI_ENDPOINT) + '"></div>' +
+      '</div>' +
+      '<div class="ios-card" style="margin-bottom:12px">' +
+        '<div class="ios-row plain">' +
+          '<div class="row-main"><div class="row-title">双人空间共享 AI 密钥</div><div class="row-sub">开启后使用双人空间口令加密存入私有 Gist，另一端免重复填写</div></div>' +
+          '<button class="ios-chip' + (cfg.shareKeyInCouple ? ' active' : '') + '" id="aiCfgShareToggle">' + (cfg.shareKeyInCouple ? '已开启' : '未开启') + '</button>' +
+        '</div>' +
+        '<div class="ios-row plain ios-row-tap" id="btnTestAiConn">' +
+          '<div class="row-main"><div class="row-title" style="color:var(--tint)">测试接口连通性</div><div class="row-sub" id="aiTestSub">发送一条极速探测请求校验 Key 与模型</div></div>' +
+          svg('bolt', 'chevron') +
+        '</div>' +
+      '</div>' +
+      '<div style="font-size:12.5px;color:var(--label-2);padding:0 4px;line-height:1.5">默认直连阿里云百炼（国内手机免代理），可随时切换为 qwen-plus 等兼容模型。所有「仅自己可见」的私密账单绝不会发送给 AI。</div>',
+      () => {
+        let shareOn = !!cfg.shareKeyInCouple;
+        const shareBtn = document.getElementById('aiCfgShareToggle');
+        shareBtn.onclick = () => {
+          haptic();
+          if (!state.couple.enabled) {
+            toast('请先在设置中开启双人空间');
+            return;
+          }
+          shareOn = !shareOn;
+          shareBtn.classList.toggle('active', shareOn);
+          shareBtn.textContent = shareOn ? '已开启' : '未开启';
+        };
+
+        document.getElementById('btnTestAiConn').onclick = async () => {
+          const key = document.getElementById('aiCfgKey').value.trim();
+          const model = document.getElementById('aiCfgModel').value.trim() || DEFAULT_AI_MODEL;
+          const endpoint = document.getElementById('aiCfgEndpoint').value.trim() || DEFAULT_AI_ENDPOINT;
+          const sub = document.getElementById('aiTestSub');
+          if (!key) { toast('请先输入 API Key'); return; }
+          haptic();
+          if (sub) sub.textContent = '正在测试连通性...';
+          const t0 = Date.now();
+          const resp = await fetchWithTimeout(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+            body: JSON.stringify({ model, messages: [{ role: 'user', content: '回复OK' }], max_tokens: 8, enable_thinking: false })
+          }, 15000);
+          const ms = Date.now() - t0;
+          if (resp.ok) {
+            if (sub) sub.textContent = '连通成功（' + ms + 'ms · ' + model + '）';
+            toast('测试成功 (' + ms + 'ms)');
+          } else {
+            const err = (resp.data && resp.data.error && resp.data.error.message) || resp.error || ('HTTP ' + resp.status);
+            if (sub) sub.textContent = '失败：' + err;
+            toast('连通失败：' + err);
+          }
+        };
+
+        document.getElementById('btnSaveAiCfg').onclick = async () => {
+          haptic();
+          state.aiCfg.apiKey = document.getElementById('aiCfgKey').value.trim();
+          state.aiCfg.model = document.getElementById('aiCfgModel').value.trim() || DEFAULT_AI_MODEL;
+          state.aiCfg.endpoint = document.getElementById('aiCfgEndpoint').value.trim() || DEFAULT_AI_ENDPOINT;
+          state.aiCfg.shareKeyInCouple = shareOn;
+          saveAiCfg();
+          if (shareOn && state.couple.enabled) {
+            syncAiChatPush();
+          }
+          closeSheet();
+          if (state.tab === 'ai') renderAiChat();
+          toast('AI 助手设置已保存');
+        };
+      }
+    );
+  }
+
+  function renderAiActionCard(msgId, card) {
+    const undoneCls = card.undone ? ' undone' : '';
+    const undoBtn = card.undone
+      ? '<span class="ai-undo-btn done">已撤销</span>'
+      : '<button class="ai-undo-btn" data-ai-undo-msg="' + esc(msgId) + '" data-ai-undo-card="' + esc(card.id) + '">撤销</button>';
+
+    if (card.kind === 'record') {
+      const amtPrefix = card.type === 'income' ? '+' : '-';
+      return (
+        '<div class="ai-act-card' + undoneCls + '">' +
+          '<div class="cat-badge solid" style="width:30px;height:30px;border-radius:9px;background-color:' + esc(card.catColor || 'var(--tint)') + '">' + catIcon(card.catIco || 'other') + '</div>' +
+          '<div class="ai-act-main">' +
+            '<div class="ai-act-title">' + esc(card.catName || '账目') + (card.note ? ' · ' + esc(card.note) : '') + '</div>' +
+            '<div class="ai-act-sub tnum">已入账 · ' + esc(card.date || '') + '</div>' +
+          '</div>' +
+          '<span class="ai-act-amt tnum ' + esc(card.type || 'expense') + '">' + amtPrefix + '¥' + fmtCents(card.cents || 0) + '</span>' +
+          undoBtn +
+        '</div>'
+      );
+    }
+    const isPartnerTask = card.kind === 'partner_task';
+    const subParts = [isPartnerTask ? ('已派给 ' + (card.partnerName || 'TA')) : '已加入我的待办'];
+    if (card.due) subParts.push(card.due + (card.time ? ' ' + card.time : ''));
+    return (
+      '<div class="ai-act-card' + undoneCls + '">' +
+        '<div class="cat-badge solid" style="width:30px;height:30px;border-radius:9px;background-color:' + (isPartnerTask ? 'var(--pink)' : 'var(--tint)') + '">' + svg(isPartnerTask ? 'heart' : 'check') + '</div>' +
+        '<div class="ai-act-main">' +
+          '<div class="ai-act-title">' + esc(card.title || '') + '</div>' +
+          '<div class="ai-act-sub tnum">' + esc(subParts.join(' · ')) + '</div>' +
+        '</div>' +
+        undoBtn +
+      '</div>'
+    );
+  }
+
+  function renderAiChat(scrollToBottom) {
+    const pane = document.getElementById('pane-ai');
+    if (!pane) return;
+    const myRole = getMyRole();
+    const myName = getMyNickname();
+    const partnerName = getPartnerNickname();
+    const memCount = getActiveAiMemories().length;
+    const msgs = state.aiChat.messages || [];
+
+    const thinkBtn = document.getElementById('aiThinkToggle');
+    if (thinkBtn) thinkBtn.classList.toggle('active', !!state.aiCfg.thinkingEnabled);
+    const sendBtn = document.getElementById('aiSendBtn');
+    if (sendBtn) sendBtn.disabled = !!state.aiSending;
+
+    const guideHtml = !state.aiCfg.apiKey
+      ? '<div class="ai-guide-card">' +
+          '<div class="ai-guide-title">' + svg('sparkles') + '<span>配置 AI 管家后即可开聊</span></div>' +
+          '<div class="ai-guide-desc">支持阿里云百炼 <b>deepseek-v4.1-flash</b>（国内免梯子直连）。配好后在群里发一句话就能自动拆多笔记账、派 TA 提醒或查账复盘，支持双人空间加密共享密钥。</div>' +
+          '<button class="ios-btn primary" id="btnAiGoSetup" style="margin-top:4px;padding:10px 18px;width:auto;font-size:14px">前往设置 · 配置 API Key</button>' +
+        '</div>'
+      : '';
+
+    const quickPrompts = [
+      '午饭黄焖鸡 24，下午奶茶 18',
+      '帮我看看这个月花了多少',
+      '明天提醒我取快递',
+      '提醒' + partnerName + '晚上记得喝热水'
+    ];
+
+    const msgsHtml = msgs.length
+      ? msgs.map(m => {
+          const isBot = m.role === 'assistant';
+          const isMine = !isBot && m.senderRole === myRole;
+          const d = new Date(m.ts || Date.now());
+          const hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+          const avaHtml = isBot
+            ? '<div class="ai-ava-bot">' + svg('sparkles') + '</div>'
+            : '<img class="ai-ava" src="' + (m.senderRole === 'her' ? COUPLE_AVATARS.her : COUPLE_AVATARS.me) + '" alt="">';
+          const cardsHtml = (isBot && Array.isArray(m.cards) && m.cards.length)
+            ? '<div class="ai-act-cards">' + m.cards.map(c => renderAiActionCard(m.id, c)).join('') + '</div>'
+            : '';
+          const memsHtml = (isBot && Array.isArray(m.memoriesAdded) && m.memoriesAdded.length)
+            ? m.memoriesAdded.map(mt => '<div class="ai-mem-note">' + svg('book') + '<span>已记住：' + esc(mt) + '</span></div>').join('')
+            : '';
+          return (
+            '<div class="ai-msg-row' + (isMine ? ' mine' : '') + '">' +
+              avaHtml +
+              '<div class="ai-msg-col">' +
+                '<div class="ai-msg-meta">' +
+                  '<span>' + esc(m.senderName || (isBot ? 'AI 管家' : myName)) + '</span>' +
+                  '<span class="tnum">' + hm + '</span>' +
+                  (isBot && m.thinking ? '<span class="ai-think-tag">深度思考</span>' : '') +
+                '</div>' +
+                '<div class="ai-bubble">' + esc(m.text || '') + '</div>' +
+                cardsHtml +
+                memsHtml +
+              '</div>' +
+            '</div>'
+          );
+        }).join('')
+      : '<div class="ios-card"><div class="empty-state" style="padding:28px 18px">' +
+          svg('sparkles') +
+          '<div class="empty-title">欢迎来到「' + esc(myName) + ' · ' + esc(partnerName) + ' · AI」三人群</div>' +
+          '<div class="empty-sub">每发一句话 AI 都会贴心回复，自动拆多笔记账、记待办、派 TA 提醒，还能帮你复盘账单。</div>' +
+        '</div></div>';
+
+    const typingHtml = state.aiSending
+      ? '<div class="ai-msg-row">' +
+          '<div class="ai-ava-bot">' + svg('sparkles') + '</div>' +
+          '<div class="ai-msg-col">' +
+            '<div class="ai-msg-meta"><span>AI 管家</span>' + (state.aiCfg.thinkingEnabled ? '<span class="ai-think-tag">深度思考中</span>' : '') + '</div>' +
+            '<div class="ai-bubble"><div class="ai-typing"><span></span><span></span><span></span></div></div>' +
+          '</div>' +
+        '</div>'
+      : '';
+
+    pane.innerHTML =
+      '<div class="large-title-wrap">' +
+        '<h1 class="large-title">AI 群聊</h1>' +
+        '<div class="ai-head-acts">' +
+          '<button class="ai-pill-btn" id="btnAiMemory">' + svg('book') + '<span>记忆本' + (memCount ? ' ' + memCount : '') + '</span></button>' +
+          '<button class="ai-pill-btn muted" id="btnAiClearChat">清空</button>' +
+        '</div>' +
+      '</div>' +
+      guideHtml +
+      '<div class="ai-quick-prompts">' +
+        quickPrompts.map(q => '<button class="ai-quick-chip" data-ai-prompt="' + esc(q) + '">' + esc(q) + '</button>').join('') +
+      '</div>' +
+      '<div class="ai-chat-feed" id="aiChatFeed">' +
+        msgsHtml +
+        typingHtml +
+      '</div>';
+
+    const setupBtn = document.getElementById('btnAiGoSetup');
+    if (setupBtn) setupBtn.onclick = () => { haptic(); openAiSettings(); };
+    document.getElementById('btnAiMemory').onclick = () => { haptic(); openAiMemorySheet(); };
+    document.getElementById('btnAiClearChat').onclick = async () => {
+      if (!state.aiChat.messages.length) { toast('聊天记录已是空的'); return; }
+      const ok = await showDialog({
+        title: '清空聊天记录？',
+        message: '仅清空群聊对话记录，长期记忆小本本会完整保留。',
+        buttons: [{ text: '取消', role: 'cancel', value: false }, { text: '清空聊天', role: 'danger', value: true }]
+      });
+      if (!ok) return;
+      haptic();
+      state.aiChat.messages = [];
+      state.aiChat.clearedBefore = Date.now();
+      saveAiChatLocal();
+      renderAiChat();
+      syncAiChatPush();
+      toast('已清空聊天（长期记忆已保留）');
+    };
+    pane.querySelectorAll('[data-ai-prompt]').forEach(btn => {
+      btn.onclick = () => {
+        const inp = document.getElementById('aiChatInp');
+        if (inp) { inp.value = btn.dataset.aiPrompt; inp.focus(); }
+      };
+    });
+    pane.querySelectorAll('[data-ai-undo-card]').forEach(btn => {
+      btn.onclick = () => {
+        undoAiActionCard(btn.dataset.aiUndoMsg, btn.dataset.aiUndoCard);
+      };
+    });
+
+    if (scrollToBottom) {
+      const scroller = document.getElementById('mainScroll');
+      if (scroller) setTimeout(() => { scroller.scrollTop = scroller.scrollHeight; }, 30);
+    }
+  }
+
+  (function bindAiComposer() {
+    const thinkBtn = document.getElementById('aiThinkToggle');
+    const sendBtn = document.getElementById('aiSendBtn');
+    const inp = document.getElementById('aiChatInp');
+    if (thinkBtn) {
+      thinkBtn.onclick = () => {
+        haptic();
+        state.aiCfg.thinkingEnabled = !state.aiCfg.thinkingEnabled;
+        saveAiCfg();
+        thinkBtn.classList.toggle('active', !!state.aiCfg.thinkingEnabled);
+        toast(state.aiCfg.thinkingEnabled ? '已开启深度思考' : '已切回极速秒回');
+      };
+    }
+    if (sendBtn) sendBtn.onclick = () => sendAiChatMessage();
+    if (inp) {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendAiChatMessage();
+        }
+      });
+    }
+  })();
+
   function openSettings() {
     const info = state.appInfo;
     const cpSub = state.couple.enabled
@@ -11395,6 +12406,14 @@ body.batch-mode .bottom-dock {
             svg('refresh', 'chevron') +
           '</div>'
         ) : '') +
+      '</div>' +
+      '<div class="group-header"><span>AI 助手</span></div>' +
+      '<div class="ios-card">' +
+        '<div class="ios-row plain ios-row-tap" id="setAiRow">' +
+          '<div class="cat-badge solid" style="width:34px;height:34px;border-radius:10px;background-color:var(--tint)">' + svg('sparkles') + '</div>' +
+          '<div class="row-main"><div class="row-title">AI 助手配置</div><div class="row-sub">' + (state.aiCfg.apiKey ? ('已配置 · ' + esc(state.aiCfg.model || DEFAULT_AI_MODEL) + (state.aiCfg.shareKeyInCouple ? ' · 双人共享密钥' : '')) : '配置阿里云百炼 API Key（默认 deepseek-v4.1-flash）') + '</div></div>' +
+          svg('chev', 'chevron') +
+        '</div>' +
       '</div>' +
       '<div class="group-header"><span>外观与预算</span></div>' +
       '<div class="ios-card">' +
@@ -11467,6 +12486,7 @@ body.batch-mode .bottom-dock {
       '</div>',
       body => {
         document.getElementById('setCoupleRow').onclick = openCoupleSettings;
+        document.getElementById('setAiRow').onclick = openAiSettings;
         const syncNowBtn = document.getElementById('btnCoupleSyncNow');
         if (syncNowBtn) {
           syncNowBtn.onclick = async () => {
