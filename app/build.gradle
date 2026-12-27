@@ -1,4 +1,4 @@
-apply plugin: 'com.android.application'
+﻿apply plugin: 'com.android.application'
 
 def ksFile = rootProject.file('keystore.properties')
 def ks = new Properties()
@@ -21,8 +21,8 @@ android {
         versionCode 11
         versionName "1.5.0"
         resourceConfigurations += ['zh', 'zh-rCN', 'en']
-        buildConfigField "int", "BUNDLED_WEB_CODE", "21"
-        buildConfigField "String", "BUNDLED_WEB_VERSION", '"1.5.0.21"'
+        buildConfigField "int", "BUNDLED_WEB_CODE", "22"
+        buildConfigField "String", "BUNDLED_WEB_VERSION", '"1.5.0.22"'
         buildConfigField "String", "OTA_REPO", "\"${otaRepoProp}\""
     }
 

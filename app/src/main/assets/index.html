@@ -11583,8 +11583,10 @@ input, textarea {
     const myBudget = state.prefs.monthlyBudgetCents || 0;
     const herBudget = Number((pObj && pObj.monthBudget) || 0);
 
-    // 最近 30 笔共享账单
+    // 最近 30 笔共享账单（仅本人账单附带 id，对方账单只读不暴露 id）
     const mergedRecent = myPublicRecs.map(r => ({
+      id: r.id,
+      isMine: true,
       who: myName,
       date: r.date,
       type: r.type,
@@ -11593,6 +11595,8 @@ input, textarea {
       note: r.note || '',
       ts: r.ts || 0
     })).concat(herPublicRecs.map(r => ({
+      id: '',
+      isMine: false,
       who: partnerName,
       date: r.date,
       type: r.type,
@@ -11603,15 +11607,18 @@ input, textarea {
     }))).sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : b.ts - a.ts)).slice(0, 30);
 
     const recentLines = mergedRecent.length
-      ? mergedRecent.map(r => `${r.date} ${r.who} ${r.type === 'income' ? '+' : '-'}¥${fmtCents(r.cents)} [${r.cat}]${r.note ? ' ' + r.note : ''}`).join('\n')
+      ? mergedRecent.map(r => {
+          const tag = r.isMine ? `[id:${r.id}](本人可删改)` : '(对方只读)';
+          return `${tag} ${r.date} ${r.who} ${r.type === 'income' ? '+' : '-'}¥${fmtCents(r.cents)} [${r.cat}]${r.note ? ' ' + r.note : ''}`;
+        }).join('\n')
       : '暂无共享账单';
 
-    // 未完成待办
-    const myOpenTasks = (state.tasks || []).filter(t => t && !t.done && !t.parentId).slice(0, 10)
-      .map(t => `${myName}: ${t.title}${t.due ? ' (' + t.due + (t.time ? ' ' + t.time : '') + ')' : ''}`);
+    // 未完成待办（仅本人待办附带 tid）
+    const myOpenTasks = (state.tasks || []).filter(t => t && !t.done && !t.parentId).slice(0, 12)
+      .map(t => `[tid:${t.id}](本人可删改) ${myName}: ${t.title}${t.due ? ' (' + t.due + (t.time ? ' ' + t.time : '') + ')' : ''}`);
     const herOpenTasks = (pObj && Array.isArray(pObj.tasks))
       ? pObj.tasks.filter(t => t && !t.done && !t.parentId).slice(0, 5)
-          .map(t => `${partnerName}: ${t.title}${t.due ? ' (' + t.due + ')' : ''}`)
+          .map(t => `(对方只读) ${partnerName}: ${t.title}${t.due ? ' (' + t.due + ')' : ''}`)
       : [];
     const taskLines = myOpenTasks.concat(herOpenTasks).join('\n') || '暂无未完成待办';
 
@@ -11651,11 +11658,16 @@ input, textarea {
       '【人设风格】贴心、幽默、大白话，数据精准不废话，偶尔温柔调侃奶茶、外卖或冲动消费；绝对不要使用任何 emoji 图标。',
       '【隐私原则】你看到的均为双方共享数据，严禁编造不存在的账单。',
       '【结构化执行协议】',
-      '当用户的话包含以下意图时，请先用自然大白话回复，然后在回复的最末尾附上一段精确的 <ledger_actions>JSON</ledger_actions> 指令块（App 会自动执行并隐藏该标签，绝不要在正文里解释 JSON 格式）：',
-      '1. 记账（支持一句话拆多笔）：{"records":[{"type":"expense"|"income","cat":"分类key","yuan":数字金额,"note":"简短备注","date":"YYYY-MM-DD"}]}',
-      '2. 记待办或给对方派提醒：{"tasks":[{"title":"待办内容","due":"YYYY-MM-DD或空","time":"HH:MM或空","forPartner":true|false}]}（若提到提醒「' + getPartnerNickname() + '」或对方则 forPartner 为 true，否则为 false）',
-      '3. 提炼长期记忆（仅在聊到值得长期记住的习惯/偏好/重要约定时写入 1 条精炼短句，闲聊不要写）：{"memories":["简短记忆内容"]}',
-      '如果没有任何落库/记忆动作，则不要输出 <ledger_actions> 标签，直接自然回复即可。',
+      '当用户的话包含以下意图时，请先用自然大白话回复，然后在回复的最末尾附上一段精确的 <gouji_actions>JSON</gouji_actions> 指令块（App 会自动执行并隐藏该标签，绝不要在正文里解释 JSON 格式）：',
+      '1. 新记账（支持一句话拆多笔）：{"records":[{"type":"expense"|"income","cat":"分类key","yuan":数字金额,"note":"简短备注","date":"YYYY-MM-DD"}]}',
+      '2. 删除本人账单（仅限实时快照里带 [id:...](本人可删改) 的账单，严禁删对方账单）：{"delete_records":["账单id"]}',
+      '3. 修改本人账单（只传需要改的字段）：{"update_records":[{"id":"账单id","yuan":新金额,"cat":"分类key","note":"新备注","date":"YYYY-MM-DD","type":"expense"|"income"}]}',
+      '4. 新记待办或给对方派提醒：{"tasks":[{"title":"待办内容","due":"YYYY-MM-DD或空","time":"HH:MM或空","forPartner":true|false}]}（若提到提醒「' + getPartnerNickname() + '」或对方则 forPartner 为 true，否则为 false）',
+      '5. 删除本人待办（仅限带 [tid:...](本人可删改) 的待办）：{"delete_tasks":["待办tid"]}',
+      '6. 完成/取消完成本人待办：{"complete_tasks":[{"id":"待办tid","done":true}]}',
+      '7. 提炼长期记忆（仅在聊到值得长期记住的习惯/偏好/重要约定时写入 1 条精炼短句，闲聊不要写）：{"memories":["简短记忆内容"]}',
+      '【防误触铁律】只有用户明确要「新记一笔」账单或待办时，才允许输出 records / tasks。如果用户说「测试/帮我删了/撤销/刚才记错了/改成XX/做完了勾掉」，严禁再次输出 records 重复记账，必须从实时数据快照找到对应 id/tid 输出 delete_records / update_records / delete_tasks / complete_tasks；若账单已被撤销或找不到 id，就诚实告诉用户已经没有这笔账了，不要编造。',
+      '如果没有任何落库/删改/记忆动作，则不要输出 <gouji_actions> 标签，直接自然回复即可。',
       '',
       '【长期记忆小本本】',
       memBlock,
@@ -11667,15 +11679,35 @@ input, textarea {
 
   function parseAiReplyAndActions(rawContent) {
     let text = String(rawContent || '').trim();
-    let actions = { records: [], tasks: [], memories: [] };
+    let actions = {
+      records: [],
+      delete_records: [],
+      update_records: [],
+      tasks: [],
+      delete_tasks: [],
+      complete_tasks: [],
+      memories: []
+    };
+
+    function absorbObj(obj) {
+      if (Array.isArray(obj.records)) actions.records = obj.records;
+      if (Array.isArray(obj.delete_records)) actions.delete_records = obj.delete_records;
+      else if (Array.isArray(obj.deleteRecords)) actions.delete_records = obj.deleteRecords;
+      if (Array.isArray(obj.update_records)) actions.update_records = obj.update_records;
+      else if (Array.isArray(obj.updateRecords)) actions.update_records = obj.updateRecords;
+      if (Array.isArray(obj.tasks)) actions.tasks = obj.tasks;
+      if (Array.isArray(obj.delete_tasks)) actions.delete_tasks = obj.delete_tasks;
+      else if (Array.isArray(obj.deleteTasks)) actions.delete_tasks = obj.deleteTasks;
+      if (Array.isArray(obj.complete_tasks)) actions.complete_tasks = obj.complete_tasks;
+      else if (Array.isArray(obj.completeTasks)) actions.complete_tasks = obj.completeTasks;
+      if (Array.isArray(obj.memories)) actions.memories = obj.memories;
+    }
 
     function tryApplyJson(jsonStr) {
       try {
         const obj = JSON.parse(jsonStr);
         if (!obj || typeof obj !== 'object') return false;
-        if (Array.isArray(obj.records)) actions.records = obj.records;
-        if (Array.isArray(obj.tasks)) actions.tasks = obj.tasks;
-        if (Array.isArray(obj.memories)) actions.memories = obj.memories;
+        absorbObj(obj);
         if (typeof obj.reply === 'string' && !text) text = obj.reply;
         return true;
       } catch (e) {
@@ -11683,8 +11715,8 @@ input, textarea {
       }
     }
 
-    // 1. 优先匹配 <ledger_actions>...</ledger_actions>
-    const tagRe = /<ledger_actions>\s*([\s\S]*?)\s*<\/ledger_actions>/i;
+    // 1. 优先匹配 <gouji_actions>...</gouji_actions>
+    const tagRe = /<gouji_actions>\s*([\s\S]*?)\s*<\/gouji_actions>/i;
     const tagMatch = text.match(tagRe);
     if (tagMatch) {
       tryApplyJson(tagMatch[1]);
@@ -11699,18 +11731,18 @@ input, textarea {
         // 3. 容错纯 JSON 返回
         try {
           const obj = JSON.parse(text);
-          if (obj && typeof obj === 'object' && (obj.records || obj.tasks || obj.memories || obj.reply)) {
-            if (Array.isArray(obj.records)) actions.records = obj.records;
-            if (Array.isArray(obj.tasks)) actions.tasks = obj.tasks;
-            if (Array.isArray(obj.memories)) actions.memories = obj.memories;
+          if (obj && typeof obj === 'object' && (obj.records || obj.delete_records || obj.update_records || obj.tasks || obj.delete_tasks || obj.complete_tasks || obj.memories || obj.reply)) {
+            absorbObj(obj);
             text = String(obj.reply || '已帮你安排妥当啦。').trim();
           }
         } catch (e) { }
       }
     }
 
+    const hasAnyAction = actions.records.length || actions.delete_records.length || actions.update_records.length ||
+      actions.tasks.length || actions.delete_tasks.length || actions.complete_tasks.length;
     if (!text) {
-      if (actions.records.length || actions.tasks.length) text = '已帮你处理好了，明细卡片在下面，有需要随时可以一键撤销。';
+      if (hasAnyAction) text = '已帮你处理好了，明细卡片在下面，有需要随时可以一键撤销或恢复。';
       else text = '收到啦。';
     }
     return { text, actions };
@@ -11844,6 +11876,140 @@ input, textarea {
       }
     }
 
+    // 2.5 删除本人账单
+    for (const rawId of (actions.delete_records || [])) {
+      const targetId = String(typeof rawId === 'object' && rawId ? (rawId.id || rawId.recordId || '') : (rawId || '')).trim();
+      if (!targetId) continue;
+      const idx = state.records.findIndex(r => r && r.id === targetId);
+      if (idx < 0) continue;
+      const snapshot = JSON.parse(JSON.stringify(state.records[idx]));
+      state.records.splice(idx, 1);
+      touchedLedgerOrTask = true;
+      // 同步将历史群聊中对应入账卡标为已撤销
+      for (const m of (state.aiChat.messages || [])) {
+        if (m && Array.isArray(m.cards)) {
+          for (const c of m.cards) {
+            if (c && c.kind === 'record' && c.targetId === targetId) c.undone = true;
+          }
+        }
+      }
+      const catInfo = findCat(snapshot.type || 'expense', snapshot.cat);
+      cards.push({
+        id: uid('ac'),
+        kind: 'delete_record',
+        targetId: snapshot.id,
+        ownerRole: getMyRole(),
+        type: snapshot.type || 'expense',
+        catName: catInfo.n,
+        catColor: catInfo.color,
+        catIco: catInfo.ico,
+        cents: snapshot.cents || 0,
+        note: snapshot.note || '',
+        date: snapshot.date || '',
+        snapshot,
+        undone: false
+      });
+    }
+
+    // 2.6 修改本人账单
+    for (const rawU of (actions.update_records || [])) {
+      if (!rawU || typeof rawU !== 'object') continue;
+      const targetId = String(rawU.id || rawU.recordId || '').trim();
+      if (!targetId) continue;
+      const rec = state.records.find(r => r && r.id === targetId);
+      if (!rec) continue;
+      const before = JSON.parse(JSON.stringify(rec));
+      let changed = false;
+      if (rawU.type === 'income' || rawU.type === 'expense') {
+        rec.type = rawU.type;
+        changed = true;
+      }
+      if (rawU.yuan !== undefined || rawU.amount !== undefined) {
+        const cents = Math.round(Number(rawU.yuan !== undefined ? rawU.yuan : rawU.amount) * 100);
+        if (isFinite(cents) && cents > 0) {
+          rec.cents = cents;
+          changed = true;
+        }
+      }
+      if (rawU.cat !== undefined || rawU.category !== undefined) {
+        rec.cat = resolveAiCategory(rec.type, rawU.cat !== undefined ? rawU.cat : rawU.category);
+        changed = true;
+      }
+      if (rawU.note !== undefined) {
+        rec.note = String(rawU.note || '').trim().slice(0, 30);
+        changed = true;
+      }
+      if (rawU.date && /^\d{4}-\d{2}-\d{2}$/.test(String(rawU.date))) {
+        rec.date = String(rawU.date);
+        changed = true;
+      }
+      if (!changed) continue;
+      touchedLedgerOrTask = true;
+      const catInfo = findCat(rec.type || 'expense', rec.cat);
+      cards.push({
+        id: uid('ac'),
+        kind: 'update_record',
+        targetId: rec.id,
+        ownerRole: getMyRole(),
+        type: rec.type || 'expense',
+        catName: catInfo.n,
+        catColor: catInfo.color,
+        catIco: catInfo.ico,
+        cents: rec.cents || 0,
+        note: rec.note || '',
+        date: rec.date || '',
+        before,
+        undone: false
+      });
+    }
+
+    // 2.7 删除本人待办
+    for (const rawTid of (actions.delete_tasks || [])) {
+      const targetId = String(typeof rawTid === 'object' && rawTid ? (rawTid.id || rawTid.taskId || '') : (rawTid || '')).trim();
+      if (!targetId) continue;
+      const task = (state.tasks || []).find(t => t && t.id === targetId);
+      if (!task) continue;
+      const snapshot = JSON.parse(JSON.stringify(task));
+      state.tasks = state.tasks.filter(t => t.id !== targetId && t.parentId !== targetId);
+      touchedLedgerOrTask = true;
+      cards.push({
+        id: uid('ac'),
+        kind: 'delete_task',
+        targetId: snapshot.id,
+        ownerRole: getMyRole(),
+        title: snapshot.title || '',
+        due: snapshot.due || '',
+        time: snapshot.time || '',
+        snapshot,
+        undone: false
+      });
+    }
+
+    // 2.8 完成/取消完成本人待办
+    for (const rawC of (actions.complete_tasks || [])) {
+      const targetId = String(typeof rawC === 'object' && rawC ? (rawC.id || rawC.taskId || '') : (rawC || '')).trim();
+      if (!targetId) continue;
+      const task = (state.tasks || []).find(t => t && t.id === targetId);
+      if (!task) continue;
+      const nextDone = (typeof rawC === 'object' && rawC && rawC.done !== undefined) ? !!rawC.done : true;
+      const prevDone = !!task.done;
+      const prevDoneAt = task.doneAt || 0;
+      task.done = nextDone;
+      task.doneAt = nextDone ? Date.now() : 0;
+      touchedLedgerOrTask = true;
+      cards.push({
+        id: uid('ac'),
+        kind: 'complete_task',
+        targetId: task.id,
+        ownerRole: getMyRole(),
+        title: task.title || '',
+        done: nextDone,
+        prevDone,
+        prevDoneAt,
+        undone: false
+      });
+    }
+
     if (touchedLedgerOrTask) {
       persistAll();
     }
@@ -11901,6 +12067,55 @@ input, textarea {
       renderAiChat();
       syncAiChatPush();
       toast('已撤回发送给对方的提醒');
+    } else if (card.kind === 'delete_record') {
+      if (card.snapshot && !state.records.some(r => r && r.id === card.snapshot.id)) {
+        state.records.push(JSON.parse(JSON.stringify(card.snapshot)));
+        persistAll();
+      }
+      card.undone = true;
+      msg.updatedAt = Date.now();
+      saveAiChatLocal();
+      renderAiChat();
+      syncAiChatPush();
+      toast('已恢复该笔账单');
+    } else if (card.kind === 'update_record') {
+      if (card.before) {
+        const idx = state.records.findIndex(r => r && r.id === card.targetId);
+        if (idx >= 0) {
+          state.records[idx] = JSON.parse(JSON.stringify(card.before));
+          persistAll();
+        }
+      }
+      card.undone = true;
+      msg.updatedAt = Date.now();
+      saveAiChatLocal();
+      renderAiChat();
+      syncAiChatPush();
+      toast('已撤销该笔修改');
+    } else if (card.kind === 'delete_task') {
+      if (card.snapshot && !state.tasks.some(t => t && t.id === card.snapshot.id)) {
+        state.tasks.push(normTask(JSON.parse(JSON.stringify(card.snapshot))));
+        persistAll();
+      }
+      card.undone = true;
+      msg.updatedAt = Date.now();
+      saveAiChatLocal();
+      renderAiChat();
+      syncAiChatPush();
+      toast('已恢复该条待办');
+    } else if (card.kind === 'complete_task') {
+      const t = (state.tasks || []).find(x => x && x.id === card.targetId);
+      if (t) {
+        t.done = !!card.prevDone;
+        t.doneAt = card.prevDoneAt || 0;
+        persistAll();
+      }
+      card.undone = true;
+      msg.updatedAt = Date.now();
+      saveAiChatLocal();
+      renderAiChat();
+      syncAiChatPush();
+      toast('已撤销待办状态更改');
     }
   }
 
@@ -12146,18 +12361,24 @@ input, textarea {
 
   function renderAiActionCard(msgId, card) {
     const undoneCls = card.undone ? ' undone' : '';
+    const isDeleteKind = card.kind === 'delete_record' || card.kind === 'delete_task';
+    const undoLabel = isDeleteKind ? '恢复' : '撤销';
+    const undoneLabel = isDeleteKind ? '已恢复' : '已撤销';
     const undoBtn = card.undone
-      ? '<span class="ai-undo-btn done">已撤销</span>'
-      : '<button class="ai-undo-btn" data-ai-undo-msg="' + esc(msgId) + '" data-ai-undo-card="' + esc(card.id) + '">撤销</button>';
+      ? '<span class="ai-undo-btn done">' + undoneLabel + '</span>'
+      : '<button class="ai-undo-btn" data-ai-undo-msg="' + esc(msgId) + '" data-ai-undo-card="' + esc(card.id) + '">' + undoLabel + '</button>';
 
-    if (card.kind === 'record') {
+    if (card.kind === 'record' || card.kind === 'delete_record' || card.kind === 'update_record') {
       const amtPrefix = card.type === 'income' ? '+' : '-';
+      const statusText = card.kind === 'delete_record'
+        ? '已删除'
+        : (card.kind === 'update_record' ? '已修改' : '已入账');
       return (
         '<div class="ai-act-card' + undoneCls + '">' +
-          '<div class="cat-badge solid" style="width:30px;height:30px;border-radius:9px;background-color:' + esc(card.catColor || 'var(--tint)') + '">' + catIcon(card.catIco || 'other') + '</div>' +
+          '<div class="cat-badge solid" style="width:30px;height:30px;border-radius:9px;background-color:' + esc(card.kind === 'delete_record' ? 'var(--red)' : (card.catColor || 'var(--tint)')) + '">' + catIcon(card.catIco || 'other') + '</div>' +
           '<div class="ai-act-main">' +
             '<div class="ai-act-title">' + esc(card.catName || '账目') + (card.note ? ' · ' + esc(card.note) : '') + '</div>' +
-            '<div class="ai-act-sub tnum">已入账 · ' + esc(card.date || '') + '</div>' +
+            '<div class="ai-act-sub tnum">' + statusText + ' · ' + esc(card.date || '') + '</div>' +
           '</div>' +
           '<span class="ai-act-amt tnum ' + esc(card.type || 'expense') + '">' + amtPrefix + '¥' + fmtCents(card.cents || 0) + '</span>' +
           undoBtn +
@@ -12165,11 +12386,23 @@ input, textarea {
       );
     }
     const isPartnerTask = card.kind === 'partner_task';
-    const subParts = [isPartnerTask ? ('已派给 ' + (card.partnerName || 'TA')) : '已加入我的待办'];
+    let taskStatus = isPartnerTask ? ('已派给 ' + (card.partnerName || 'TA')) : '已加入我的待办';
+    let badgeBg = isPartnerTask ? 'var(--pink)' : 'var(--tint)';
+    let badgeIco = isPartnerTask ? 'heart' : 'check';
+    if (card.kind === 'delete_task') {
+      taskStatus = '已删除待办';
+      badgeBg = 'var(--red)';
+      badgeIco = 'trash';
+    } else if (card.kind === 'complete_task') {
+      taskStatus = card.done ? '已完成待办' : '已恢复为未完成';
+      badgeBg = 'var(--green)';
+      badgeIco = 'check';
+    }
+    const subParts = [taskStatus];
     if (card.due) subParts.push(card.due + (card.time ? ' ' + card.time : ''));
     return (
       '<div class="ai-act-card' + undoneCls + '">' +
-        '<div class="cat-badge solid" style="width:30px;height:30px;border-radius:9px;background-color:' + (isPartnerTask ? 'var(--pink)' : 'var(--tint)') + '">' + svg(isPartnerTask ? 'heart' : 'check') + '</div>' +
+        '<div class="cat-badge solid" style="width:30px;height:30px;border-radius:9px;background-color:' + badgeBg + '">' + svg(badgeIco) + '</div>' +
         '<div class="ai-act-main">' +
           '<div class="ai-act-title">' + esc(card.title || '') + '</div>' +
           '<div class="ai-act-sub tnum">' + esc(subParts.join(' · ')) + '</div>' +
