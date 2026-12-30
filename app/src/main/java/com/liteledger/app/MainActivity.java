@@ -90,6 +90,9 @@ public class MainActivity extends Activity {
 
     private static final String UA = "LiteLedger/1.0 (Android)";
 
+    private static final long MAX_IMPORT_FILE_BYTES = 20L * 1024L * 1024L;
+    private static final long MAX_IMPORT_TOTAL_BYTES = 40L * 1024L * 1024L;
+    private static final long MAX_DOWNLOAD_BYTES = 15L * 1024L * 1024L;
     private WebView web;
     private final ExecutorService pool = Executors.newFixedThreadPool(4);
     private final ExecutorService racePool = Executors.newCachedThreadPool();
@@ -441,10 +444,23 @@ public class MainActivity extends Activity {
             pool.execute(() -> {
                 try {
                     JSONArray arr = new JSONArray();
+                    long totalBytes = 0L;
                     for (Uri u : uris) {
                         String name = queryDisplayName(u);
-                        String text = readUriText(u);
-                        if (text != null && !text.trim().isEmpty()) {
+                        long declaredSize = queryFileSize(u);
+                        if (declaredSize > MAX_IMPORT_FILE_BYTES) {
+                            throw new IOException("文件「" + name + "」超过 20 MB 上限，无法导入");
+                        }
+                        if (declaredSize > 0 && totalBytes + declaredSize > MAX_IMPORT_TOTAL_BYTES) {
+                            throw new IOException("所选文件总大小超过 40 MB 上限，请分批导入");
+                        }
+                        long remainTotal = MAX_IMPORT_TOTAL_BYTES - totalBytes;
+                        long limit = Math.min(MAX_IMPORT_FILE_BYTES, remainTotal);
+                        byte[] raw = readUriBytes(u, limit, name, remainTotal < MAX_IMPORT_FILE_BYTES);
+                        if (raw == null) continue;
+                        totalBytes += raw.length;
+                        String text = new String(raw, StandardCharsets.UTF_8);
+                        if (!text.trim().isEmpty()) {
                             JSONObject item = new JSONObject();
                             item.put("name", name);
                             item.put("text", text);
@@ -471,19 +487,30 @@ public class MainActivity extends Activity {
         return last == null ? "backup.json" : last;
     }
 
-    private String readUriText(Uri uri) {
+    private byte[] readUriBytes(Uri uri, long maxBytes, String displayName, boolean hitTotalCap) throws IOException {
         try (InputStream is = getContentResolver().openInputStream(uri);
              ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
             if (is == null) return null;
             byte[] buf = new byte[8192];
+            long total = 0L;
             int n;
             while ((n = is.read(buf)) != -1) {
+                total += n;
+                if (total > maxBytes) {
+                    if (hitTotalCap) {
+                        throw new IOException("所选文件总大小超过 40 MB 上限，请分批导入");
+                    }
+                    throw new IOException("文件「" + displayName + "」超过 20 MB 上限，无法导入");
+                }
                 bos.write(buf, 0, n);
             }
-            return new String(bos.toByteArray(), StandardCharsets.UTF_8);
-        } catch (Throwable t) {
-            return null;
+            return bos.toByteArray();
         }
+    }
+
+    private String readUriText(Uri uri) throws IOException {
+        byte[] raw = readUriBytes(uri, MAX_IMPORT_FILE_BYTES, queryDisplayName(uri), false);
+        return raw == null ? null : new String(raw, StandardCharsets.UTF_8);
     }
 
     private void deliverImportResult(JSONArray files, String err) {
@@ -1121,11 +1148,20 @@ public class MainActivity extends Activity {
         HttpURLConnection c = null;
         try {
             c = openFollowRedirect(url, connectTimeout, readTimeout);
+            long contentLen = c.getContentLengthLong();
+            if (contentLen > MAX_DOWNLOAD_BYTES) {
+                throw new IOException("响应体过大，超过 15 MB 上限");
+            }
             try (InputStream is = c.getInputStream();
                  ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
                 byte[] buf = new byte[8192];
+                long total = 0L;
                 int n;
                 while ((n = is.read(buf)) != -1) {
+                    total += n;
+                    if (total > MAX_DOWNLOAD_BYTES) {
+                        throw new IOException("响应体过大，超过 15 MB 上限");
+                    }
                     bos.write(buf, 0, n);
                 }
                 return bos.toByteArray();

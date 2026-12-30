@@ -20,14 +20,14 @@ import java.util.ArrayList;
 /**
  * 将轻记数据自动/手动写入手机公共目录 `Documents/轻记/`。
  *
- * 针对 Android 10+ 分区存储与部分 ROM MediaStore 查询特性做了同名覆写收敛：
- * 1. 先按 RELATIVE_PATH + stem 查找已有主记录并覆写（"wt" 截断），避免每次新建生成 (1) 副本；
- * 2. 对非媒体文件 (.json) 不设置 IS_PENDING，防止部分 ROM 拒绝清除 pending 状态；
- * 3. 清理同 stem 旧副本后 renameTo 规范文件名。
+ * 针对 Android 10+ 分区存储与部分 ROM MediaStore 查询特性做了安全原子替换：
+ * 1. Android 10+ 先通过 MediaStore 创建 IS_PENDING = 1 的新备份文件完整写入并置 IS_PENDING = 0，
+ *    成功后再清理旧副本并重命名为目标文件名，避免中途强杀破坏主备份；
+ * 2. Android 9 及以下先写入 .tmp 文件并 flush + fd.sync()，再原子 renameTo(target)。
  */
 final class BackupHelper {
 
-    private static final String TAG = "LiteLedgerBackup";
+    private static final String TAG = "Gouji2Backup";
     private static final String DIR = Environment.DIRECTORY_DOCUMENTS;
     static final String SUB = "轻记";
     private static final String MIME_JSON = "application/json";
@@ -78,25 +78,50 @@ final class BackupHelper {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return writeLegacyFile(c, name, content);
         }
+        ContentResolver cr = c.getContentResolver();
+        Uri collection = MediaStore.Files.getContentUri("external");
+        Uri pendingUri = null;
         try {
-            Uri collection = MediaStore.Files.getContentUri("external");
-            Uri existing = findPrimary(c, collection, name, SUB);
             byte[] bytes = content.getBytes(StandardCharsets.UTF_8);
-            if (existing != null && writeBytes(c, existing, bytes)) {
-                purgeOthers(c, collection, name, SUB, existing);
-                pruneOldCopies(name);
-                renameTo(c, existing, name);
-                return true;
+            ContentValues v = new ContentValues();
+            v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+            v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+            v.put(MediaStore.MediaColumns.RELATIVE_PATH, DIR + "/" + SUB);
+            v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+
+            pendingUri = cr.insert(collection, v);
+            if (pendingUri == null) return false;
+
+            if (!writeBytes(c, pendingUri, bytes)) {
+                safeDelete(cr, pendingUri);
+                return false;
             }
-            purgeByName(c, collection, name, SUB);
-            return insertNew(c, collection, name, mime, bytes);
+
+            ContentValues ready = new ContentValues();
+            ready.put(MediaStore.MediaColumns.IS_PENDING, 0);
+            cr.update(pendingUri, ready, null, null);
+
+            purgeOthers(c, collection, name, SUB, pendingUri);
+            pruneOldCopies(name);
+            renameTo(c, pendingUri, name);
+            return true;
         } catch (Throwable t) {
+            if (pendingUri != null) {
+                safeDelete(cr, pendingUri);
+            }
             Log.w(TAG, "writeFile failed: " + name, t);
             return false;
         }
     }
 
+    private static void safeDelete(ContentResolver cr, Uri uri) {
+        try {
+            cr.delete(uri, null, null);
+        } catch (Throwable ignored) { }
+    }
+
     private static boolean writeLegacyFile(Context c, String name, String content) {
+        File tmp = null;
         try {
             File base = Environment.getExternalStoragePublicDirectory(DIR);
             File dir = new File(base, SUB);
@@ -106,46 +131,46 @@ final class BackupHelper {
                 dir = ext;
             }
             File target = new File(dir, name);
-            try (FileOutputStream fos = new FileOutputStream(target, false)) {
+            tmp = new File(dir, name + ".tmp");
+            try (FileOutputStream fos = new FileOutputStream(tmp, false)) {
                 fos.write(content.getBytes(StandardCharsets.UTF_8));
                 fos.flush();
+                try {
+                    fos.getFD().sync();
+                } catch (Throwable ignored) { }
+            }
+            if (!tmp.renameTo(target)) {
+                if (target.exists() && target.delete() && tmp.renameTo(target)) {
+                    return true;
+                }
+                tmp.delete();
+                return false;
             }
             return true;
         } catch (Throwable t) {
+            if (tmp != null && tmp.exists()) {
+                try { tmp.delete(); } catch (Throwable ignored) { }
+            }
             Log.w(TAG, "writeLegacyFile failed: " + name, t);
             return false;
         }
     }
 
     private static boolean writeBytes(Context c, Uri uri, byte[] data) {
-        try (OutputStream os = c.getContentResolver().openOutputStream(uri, "wt")) {
+        try (OutputStream os = c.getContentResolver().openOutputStream(uri, "w")) {
             if (os == null) return false;
             os.write(data);
             os.flush();
+            if (os instanceof FileOutputStream) {
+                try {
+                    ((FileOutputStream) os).getFD().sync();
+                } catch (Throwable ignored) { }
+            }
             return true;
         } catch (Throwable t) {
             Log.w(TAG, "writeBytes failed " + uri, t);
             return false;
         }
-    }
-
-    private static boolean insertNew(Context c, Uri collection, String name, String mime, byte[] bytes) {
-        ContentValues v = new ContentValues();
-        v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
-        v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            v.put(MediaStore.MediaColumns.RELATIVE_PATH, DIR + "/" + SUB);
-        }
-        ContentResolver cr = c.getContentResolver();
-        Uri uri = cr.insert(collection, v);
-        if (uri == null) return false;
-        if (!writeBytes(c, uri, bytes)) {
-            try {
-                cr.delete(uri, null, null);
-            } catch (Throwable ignored) { }
-            return false;
-        }
-        return true;
     }
 
     private static String stemOf(String name) {
