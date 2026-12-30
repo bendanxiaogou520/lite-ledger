@@ -42,6 +42,7 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -485,6 +486,16 @@ public class MainActivity extends Activity {
         } catch (Throwable ignored) { }
         String last = uri.getLastPathSegment();
         return last == null ? "backup.json" : last;
+    }
+
+    private long queryFileSize(Uri uri) {
+        try (Cursor cur = getContentResolver().query(uri,
+                new String[]{ OpenableColumns.SIZE }, null, null, null)) {
+            if (cur != null && cur.moveToFirst() && !cur.isNull(0)) {
+                return cur.getLong(0);
+            }
+        } catch (Throwable ignored) { }
+        return -1L;
     }
 
     private byte[] readUriBytes(Uri uri, long maxBytes, String displayName, boolean hitTotalCap) throws IOException {
