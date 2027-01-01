@@ -54,6 +54,7 @@ public class CoupleSyncJobService extends JobService {
     private static final int MAX_NOTIFIED_IDS = 200;
     private static final int MAX_SEEN_IDS = 500;
     private static final int MAX_NOTIFS_PER_POLL = 5;
+    private static final long MAX_GIST_BYTES = 10L * 1024L * 1024L;
     private static final String UA = "LiteLedger/1.3 (Android)";
 
     private volatile boolean cancelled = false;
@@ -618,12 +619,17 @@ public class CoupleSyncJobService extends JobService {
             }
             int code = conn.getResponseCode();
             if (code != 200) return null;
+            long contentLen = conn.getContentLengthLong();
+            if (contentLen > MAX_GIST_BYTES) return null;
             try (InputStream is = conn.getInputStream();
                  ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
                 byte[] buf = new byte[8192];
+                long total = 0L;
                 int n;
                 while ((n = is.read(buf)) != -1) {
                     if (cancelled) return null;
+                    total += n;
+                    if (total > MAX_GIST_BYTES) return null;
                     bos.write(buf, 0, n);
                 }
                 return new JSONObject(new String(bos.toByteArray(), StandardCharsets.UTF_8));

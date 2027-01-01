@@ -6124,43 +6124,50 @@ input, textarea {
     state.coupleRuntime.unreadItems = unreadItems.slice(0, 20);
   }
 
-  async function saveMyOutBox(patchVault) {
-    const vault = patchVault || getActiveVault();
-    if (!vault) return { ok: false, error: '口令无效' };
-    const role = getMyRole();
-    let out = normOutBox(state.coupleRuntime.myOut);
-    if (out.readIds.length > 500) out.readIds = out.readIds.slice(-500);
-    if (out.ackedTaskIds.length > 300) out.ackedTaskIds = out.ackedTaskIds.slice(-300);
-    if (out.tasksForPartner.length > 120) out.tasksForPartner = out.tasksForPartner.slice(0, 120);
-    state.coupleRuntime.myOut = out;
-    saveMyOutToStorage(out);
-    setMyOutDirty(true);
+  let myOutSaveQueue = Promise.resolve();
 
-    // 首次拉取成功前禁止拿本地残缺/空 myOut 覆写远端：先拉取远端按 ID 合并再提交
-    if (!state.coupleRuntime.hasPulledOnce) {
-      const fRes = await fetchGistDual(vault);
-      if (!fRes || !fRes.ok) {
-        return { ok: false, error: (fRes && fRes.error) || '首次同步远端失败' };
-      }
-      const remoteOut = normOutBox(fRes.files && fRes.files[role + '_out.json']);
-      const merged = mergeOutBoxes(out, remoteOut);
-      out = merged.out;
+  function saveMyOutBox(patchVault) {
+    const run = async () => {
+      const vault = patchVault || getActiveVault();
+      if (!vault) return { ok: false, error: '口令无效' };
+      const role = getMyRole();
+      let out = normOutBox(state.coupleRuntime.myOut);
+      if (out.readIds.length > 500) out.readIds = out.readIds.slice(-500);
+      if (out.ackedTaskIds.length > 300) out.ackedTaskIds = out.ackedTaskIds.slice(-300);
+      if (out.tasksForPartner.length > 120) out.tasksForPartner = out.tasksForPartner.slice(0, 120);
       state.coupleRuntime.myOut = out;
       saveMyOutToStorage(out);
-      state.coupleRuntime.hasPulledOnce = true;
-    }
+      setMyOutDirty(true);
 
-    const files = {};
-    files[role + '_out.json'] = out;
-    const res = await patchGistDual(vault, files);
-    if (res.ok) {
-      setMyOutDirty(false);
-      state.couple.lastProvider = res.provider;
-      state.couple.lastSyncAt = Date.now();
-      saveCouplePrefs();
-      pushCoupleNotifyConfig();
-    }
-    return res;
+      // 首次拉取成功前禁止拿本地残缺/空 myOut 覆写远端：先拉取远端按 ID 合并再提交
+      if (!state.coupleRuntime.hasPulledOnce) {
+        const fRes = await fetchGistDual(vault);
+        if (!fRes || !fRes.ok) {
+          return { ok: false, error: (fRes && fRes.error) || '首次同步远端失败' };
+        }
+        const remoteOut = normOutBox(fRes.files && fRes.files[role + '_out.json']);
+        const merged = mergeOutBoxes(out, remoteOut);
+        out = merged.out;
+        state.coupleRuntime.myOut = out;
+        saveMyOutToStorage(out);
+        state.coupleRuntime.hasPulledOnce = true;
+      }
+
+      const files = {};
+      files[role + '_out.json'] = out;
+      const res = await patchGistDual(vault, files);
+      if (res.ok) {
+        setMyOutDirty(false);
+        state.couple.lastProvider = res.provider;
+        state.couple.lastSyncAt = Date.now();
+        saveCouplePrefs();
+        pushCoupleNotifyConfig();
+      }
+      return res;
+    };
+    const next = myOutSaveQueue.then(run, run);
+    myOutSaveQueue = next.then(() => undefined, () => undefined);
+    return next;
   }
 
   function renderNavSyncBadge() {
@@ -6360,7 +6367,7 @@ input, textarea {
       const role = getMyRole();
       const remoteMyOut = normOutBox(res.files[role + '_out.json']);
       let needPushMergedOut = false;
-      if (!state.coupleRuntime.hasPulledOnce || isMyOutDirty()) {
+      if (!state.coupleRuntime.hasPulledOnce || isMyOutDirty() || (res.provider === 'github' && isGithubDirty())) {
         const mergedOut = mergeOutBoxes(state.coupleRuntime.myOut, remoteMyOut);
         res.files[role + '_out.json'] = mergedOut.out;
         needPushMergedOut = mergedOut.remoteNeedsUpdate || isMyOutDirty();
@@ -6819,9 +6826,13 @@ input, textarea {
               });
             } else {
               const rollback = normOutBox(state.coupleRuntime.myOut);
-              if (prevArr.length) rollback.comments[rec.id] = prevArr;
+              const curArr = Array.isArray(rollback.comments[rec.id])
+                ? rollback.comments[rec.id].filter(c => String(c && c.id) !== String(newMsg.id))
+                : [];
+              if (curArr.length) rollback.comments[rec.id] = curArr;
               else delete rollback.comments[rec.id];
               state.coupleRuntime.myOut = rollback;
+              saveMyOutToStorage(rollback);
               rebuildCoupleRuntimeFromCurrent();
               refreshChat();
               renderActiveTab();
@@ -8575,12 +8586,16 @@ input, textarea {
       return Math.max(0, Math.round(total * 100));
     }
 
+    let recordCommitted = false;
+
     function commitRecord(keepOpen, body, head) {
+      if (!keepOpen && recordCommitted) return;
       const cents = inputMode === 'nl' ? Math.max(0, Math.round(Number(draft.cents || 0))) : evalExpr(expr);
       if (cents <= 0) {
         toast('请输入大于 0 的金额');
         return;
       }
+      if (!keepOpen) recordCommitted = true;
       const rec = {
         id: isEdit ? existing.id : uid('r'),
         type: draft.type === 'income' ? 'income' : 'expense',
@@ -10726,14 +10741,18 @@ input, textarea {
           onSelect: val => { ptDraft.time = val || ''; renderTasks(); }
         });
       };
+      let sendingPartnerTask = false;
       async function sendPartnerTask() {
+        if (sendingPartnerTask) return;
         const inp = document.getElementById('partnerTaskInp');
+        const sendBtn = document.getElementById('partnerTaskSend');
         const raw = inp.value.trim();
         if (!raw) { toast('请输入要提醒的内容'); return; }
         haptic();
+        sendingPartnerTask = true;
+        if (sendBtn) sendBtn.disabled = true;
         const parsed = parseQuickTask(raw);
         const out = normOutBox(state.coupleRuntime.myOut);
-        const prevTasks = out.tasksForPartner.slice();
         const ptItem = {
           id: uid('pt'),
           from_member_id: getMyRole(),
@@ -10747,21 +10766,26 @@ input, textarea {
         };
         out.tasksForPartner.unshift(ptItem);
         state.coupleRuntime.myOut = out;
-        const res = await saveMyOutBox();
-        if (res && res.ok) {
-          inp.value = '';
-          ptDraft.due = '';
-          ptDraft.time = '';
-          await couplePull(true);
-          toast('已发送提醒给 ' + getPartnerNickname());
-        } else {
-          // 远端写入失败自动回滚，防止重试重复推送
-          const rollback = normOutBox(state.coupleRuntime.myOut);
-          rollback.tasksForPartner = prevTasks;
-          state.coupleRuntime.myOut = rollback;
-          saveMyOutToStorage(rollback);
-          rebuildCoupleRuntimeFromCurrent();
-          toast('发送失败：' + ((res && res.error) || '网络异常'));
+        try {
+          const res = await saveMyOutBox();
+          if (res && res.ok) {
+            inp.value = '';
+            ptDraft.due = '';
+            ptDraft.time = '';
+            await couplePull(true);
+            toast('已发送提醒给 ' + getPartnerNickname());
+          } else {
+            // 远端写入失败按 ID 精准回滚，防止覆盖并发新增或重试重复推送
+            const rollback = normOutBox(state.coupleRuntime.myOut);
+            rollback.tasksForPartner = rollback.tasksForPartner.filter(t => String(t && t.id) !== String(ptItem.id));
+            state.coupleRuntime.myOut = rollback;
+            saveMyOutToStorage(rollback);
+            rebuildCoupleRuntimeFromCurrent();
+            toast('发送失败：' + ((res && res.error) || '网络异常'));
+          }
+        } finally {
+          sendingPartnerTask = false;
+          if (sendBtn) sendBtn.disabled = false;
         }
       }
       document.getElementById('partnerTaskSend').onclick = sendPartnerTask;
@@ -13472,9 +13496,23 @@ input, textarea {
       pushCoupleNotifyConfig();
       setTimeout(() => { syncCoupleAuto(true); }, 700);
     }
+    let lastKnownDate = todayStr();
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && state.couple.enabled && getActiveVault()) {
-        syncCoupleAuto(true);
+      if (document.visibilityState === 'visible') {
+        const nowDate = todayStr();
+        if (nowDate !== lastKnownDate) {
+          const oldMonth = lastKnownDate.slice(0, 7);
+          const newMonth = nowDate.slice(0, 7);
+          lastKnownDate = nowDate;
+          if (state.ledgerMonth === oldMonth && newMonth !== oldMonth) {
+            state.ledgerMonth = newMonth;
+          }
+          renderActiveTab();
+          scheduleNativeSync();
+        }
+        if (state.couple.enabled && getActiveVault()) {
+          syncCoupleAuto(true);
+        }
       }
     });
     window.addEventListener('online', () => {

@@ -23,6 +23,8 @@ import android.provider.OpenableColumns;
 import android.provider.Settings;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.Window;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
@@ -252,8 +254,19 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        if (web != null) {
+            web.onPause();
+        }
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
+        if (web != null) {
+            web.onResume();
+        }
         if (pendingInstallApkPath != null) {
             boolean canInstall = Build.VERSION.SDK_INT < Build.VERSION_CODES.O
                     || getPackageManager().canRequestPackageInstalls();
@@ -1290,7 +1303,16 @@ public class MainActivity extends Activity {
         pool.shutdownNow();
         racePool.shutdownNow();
         if (web != null) {
-            web.destroy();
+            try {
+                web.stopLoading();
+                web.removeJavascriptInterface("LiteLedgerNative");
+                web.setWebViewClient(null);
+                ViewParent parent = web.getParent();
+                if (parent instanceof ViewGroup) {
+                    ((ViewGroup) parent).removeView(web);
+                }
+                web.destroy();
+            } catch (Throwable ignored) { }
             web = null;
         }
         super.onDestroy();

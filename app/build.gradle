@@ -18,11 +18,11 @@ android {
         applicationId "com.liteledger.app"
         minSdk 26
         targetSdk 34
-        versionCode 12
-        versionName "1.5.1"
+        versionCode 13
+        versionName "1.5.2"
         resourceConfigurations += ['zh', 'zh-rCN', 'en']
-        buildConfigField "int", "BUNDLED_WEB_CODE", "22"
-        buildConfigField "String", "BUNDLED_WEB_VERSION", '"1.5.1.22"'
+        buildConfigField "int", "BUNDLED_WEB_CODE", "23"
+        buildConfigField "String", "BUNDLED_WEB_VERSION", '"1.5.2.23"'
         buildConfigField "String", "OTA_REPO", "\"${otaRepoProp}\""
     }
 
